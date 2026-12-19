@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sprint">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#3f63e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Sprint</title>
+<meta name="claude:search" content="A three-choice quiz app for CFA, FRM, CAIA and CFP exam prep. Pick an exam, level and topic, answer ten questions a round, earn XP for correct answers and keep a daily streak and goal. Includes a test mode, review lists for mistakes, guesses and saved questions, standard and simple explanations, and light and night themes, on phone and desktop. A daily-habit finance certification drill in the style of a language-learning app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#0e1525);--card:light-dark(#ffffff,#172136);--soft:light-dark(#eef1f8,#1f2b44);--line:light-dark(#dde2ee,#2a3753);
+--ink:light-dark(#152036,#eef2fb);--mute:light-dark(#5b6782,#9aa8c7);
+--acc:light-dark(#3f63e0,#8eaeff);--accink:light-dark(#ffffff,#0e1525);--accsoft:light-dark(#e6ecff,#26335a);
+--ok:light-dark(#16865a,#5fe0a6);--okbg:light-dark(#e3f7ee,#123527);--okline:light-dark(#3cbf88,#3fae7f);
+--ng:light-dark(#d23c4f,#ff8a98);--ngbg:light-dark(#fdebee,#3c1c27);--ngline:light-dark(#e86a7a,#c4566a);
+--hero:light-dark(#3355d6,#20307a);--tag:light-dark(#ece7ff,#2e2a5a);--tagink:light-dark(#5a3fd1,#c9bdff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-ap=light]{color-scheme:light}html[data-ap=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;min-height:46px}
+svg{display:block}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:24px;letter-spacing:-.02em;flex:1}
+nav{display:flex;gap:8px;justify-content:center}
+nav button{display:flex;align-items:center;gap:8px;background:none;border:0;padding:14px 12px;min-height:48px;font-weight:800;font-size:17px;color:var(--mute);border-bottom:3px solid transparent;border-radius:0}
+nav button[aria-current=page]{color:var(--acc);border-bottom-color:var(--acc)}
+nav svg{width:20px;height:20px}
+.chips{display:flex;align-items:center;gap:6px;flex:1;justify-content:flex-end}
+.chip{display:flex;align-items:center;gap:5px;font-weight:900;font-size:17px;padding:6px 8px;border:0;background:none;border-radius:12px;min-height:44px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip svg{width:22px;height:22px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.ib svg{width:20px;height:20px}
+.sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+main{max-width:1180px;margin:auto;padding:28px 16px 56px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.card{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--card)}
+.side{display:grid;gap:20px}
+h1,h2,h3{line-height:1.3;margin:0}
+h2{font-size:21px;font-weight:900}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.top .n{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.top .n span{color:var(--mute)}
+.prog{flex:1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--tagink);background:var(--tag);padding:5px 12px;border-radius:10px}
+.tag svg{width:15px;height:15px}
+.q{font-size:clamp(21px,2.6vw,28px);font-weight:900;line-height:1.35;margin:16px 0 24px}
+.opts{display:grid;gap:14px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:64px;padding:12px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-size:17px;font-weight:700;transition:transform .08s,border-color .15s}
+.opt:hover:not(:disabled){border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.opt:active:not(:disabled){transform:translateY(2px)}
+.opt .k{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:900;background:var(--soft);font-size:15px}
+.opt .ck{margin-left:auto;flex:none;opacity:0}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
+.opt[aria-pressed=true] .k{background:var(--acc);color:var(--accink)}
+.opt[aria-pressed=true] .ck{opacity:1;color:var(--acc)}
+.opt.ok{border-color:var(--okline);background:var(--okbg);color:var(--ok)}.opt.ok .k{background:var(--ok);color:var(--card)}.opt.ok .ck{opacity:1;color:var(--ok)}
+.opt.ng{border-color:var(--ngline);background:var(--ngbg);color:var(--ng)}.opt.ng .k{background:var(--ng);color:var(--card)}.opt.ng .ck{opacity:1;color:var(--ng)}
+.opt:disabled{cursor:default}
+.fb{margin-top:20px;border-radius:16px;padding:16px 18px}
+.fb.ok{background:var(--okbg)}.fb.ng{background:var(--ngbg)}
+.fb .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:900;font-size:18px}
+.fb.ok .h{color:var(--ok)}.fb.ng .h{color:var(--ng)}
+.fb .h svg{width:20px;height:20px}
+.fb p{margin:8px 0 0;font-size:15.5px}
+.fb .xp{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-size:16px}
+.lk{margin-left:auto;background:none;border:0;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:36px;color:inherit}
+.lk.box{text-decoration:none;border:1px solid currentColor;border-radius:10px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px}
+.main{display:block;width:100%;margin-top:20px;min-height:56px;border:0;border-radius:16px;background:var(--acc);color:var(--accink);font-weight:900;font-size:18px;box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.main:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.main:disabled{background:var(--soft);color:var(--mute);box-shadow:none;cursor:default}
+.sec{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:800}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin-top:14px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+kbd{font:800 12px Nunito,sans-serif;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:4px}
+.guess{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:none;border:1px dashed var(--line);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700;font-size:14px;color:var(--mute)}
+.guess[aria-pressed=true]{border-style:solid;border-color:var(--tagink);color:var(--tagink);background:var(--tag)}
+.mark{margin-left:auto;border:0;background:none}
+.mark[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
+.goal{background:var(--hero);color:#fff;border:0;position:relative;overflow:hidden;min-height:200px}
+.goal h2{display:flex;align-items:center;gap:8px}
+.goal .big{font-weight:900;font-size:40px;line-height:1;margin-top:14px}
+.goal .big small{font-size:22px;opacity:.85}
+.goal p{margin:2px 0 0;opacity:.9;font-weight:700}
+.goal .pb{position:relative;z-index:1;margin-top:18px;height:10px;border-radius:99px;background:rgba(0,0,0,.25);overflow:hidden}
+.goal .pb i{display:block;height:100%;background:#9fe3ff;border-radius:99px}
+.goal .pen{border:0;background:none;color:#fff;width:32px;height:32px;display:grid;place-items:center;opacity:.85}
+.goal .pen svg{width:18px;height:18px}
+.goal .art{position:absolute;right:-6px;top:6px;width:190px;height:180px;pointer-events:none}
+.goal>div{position:relative;z-index:1}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px}
+.seg button{flex:1;border:0;background:none;border-radius:11px;min-height:44px;padding:6px 8px;font-weight:800;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+.fld{display:grid;gap:8px;margin-top:20px}
+.fld>.l{font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{border:0;background:var(--accsoft);color:var(--acc);font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px;display:inline-flex;gap:5px;align-items:center;min-height:30px}
+.qm{border:0;background:none;color:var(--mute);width:28px;height:28px;display:grid;place-items:center}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.stitle{display:flex;align-items:center;gap:10px}
+.stitle svg{width:22px;height:22px;color:var(--acc)}
+.rows{display:grid;gap:12px}
+.r{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:4px 12px;align-items:center;font-size:15px;font-weight:700}
+.r .t{grid-column:1/-1;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.r .t i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.r .v{text-align:right;font-variant-numeric:tabular-nums}
+.r.lo .t i{background:var(--ng)}
+.list{display:grid;gap:10px;margin-top:16px}
+details{border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--card)}
+summary{cursor:pointer;padding:14px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;list-style:none;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary .tag{font-size:12px;padding:2px 10px}
+details[open] summary{border-bottom:1px solid var(--line)}
+.ans{padding:12px 0 16px;font-size:15px}
+.ans ol{margin:0 0 10px;padding-left:22px}
+.ans li.c{color:var(--ok);font-weight:800}
+.ans li.y{color:var(--ng)}
+.empty{text-align:center;padding:36px 16px}
+.empty h3{font-size:20px;font-weight:900}
+.empty p{color:var(--mute);margin:6px 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btns .main{margin:0;flex:1}
+.score{font-weight:900;font-size:64px;line-height:1;color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:800;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.paths{display:grid;gap:12px;margin-top:20px}
+.paths button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;min-height:64px}
+.paths button b{display:block;font-size:18px;font-weight:900}
+.paths button span{color:var(--mute);font-size:14px}
+.paths button[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft)}
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(5,10,25,.55);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlg .box{background:var(--card);border:1px solid var(--line);border-radius:24px;width:min(520px,100%);max-height:88vh;overflow:auto;padding:24px}
+.dlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.dlg .hd h2{font-size:22px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kv div{background:var(--soft);border-radius:14px;padding:12px;text-align:center}
+.kv b{display:block;font-size:24px;font-weight:900}
+.kv span{font-size:13px;color:var(--mute)}
+.wt{display:grid;gap:6px;margin:10px 0}
+.wt div{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:8px;font-size:14px}
+.wt div span:last-child{text-align:right;font-weight:800}
+.hl{background:var(--soft);border-radius:16px;padding:14px 16px;margin:12px 0}
+.hl b{font-size:18px}
+.sync{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:12px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
+.sync.on i{background:var(--ok)}
+.res{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:10px}
+.res a{font-weight:800;font-size:14px}
+.lgr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.lgr:first-of-type{border-top:0}.lgr .rk{font-weight:900;font-size:18px;color:var(--mute);text-align:center}.lgr.me{background:var(--accsoft);border-radius:12px;padding:10px 8px;margin:0 -8px}.lgr .nm{font-weight:800}.lgr .cs{grid-column:2;font-size:13px;color:var(--mute)}.lgr .x{font-weight:900;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:3}.lgr.r1 .rk{color:#e29b12}
+.warn{background:#d23c4f;color:#fff;font-weight:800;font-size:15px;line-height:1.45;padding:10px 16px;text-align:center}.warn[hidden]{display:none}.wbtn{margin-top:8px;border:2px solid #fff;background:none;color:#fff;font-weight:800;border-radius:12px;padding:6px 14px;min-height:40px}#wmsg{display:block;font-size:13px;margin-top:4px}.wcode{width:100%;min-height:90px;font:13px monospace;border-radius:12px;border:1px solid var(--line);padding:8px;background:var(--soft);color:var(--ink)}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;padding:2px 4px calc(2px + env(safe-area-inset-bottom));gap:0}
+nav button{flex-direction:column;gap:2px;font-size:12px;padding:8px 4px;flex:1;border-bottom:0;border-top:3px solid transparent}
+nav button[aria-current=page]{border-top-color:var(--acc)}
+.bar{gap:4px}.chips{flex:none;gap:2px}.logo{font-size:20px}.logo svg{width:32px;height:32px}.chip{font-size:15px;padding:4px}.sep{display:none}.ib{width:40px;height:40px}
+main{padding:16px 12px 100px}.card{padding:20px;border-radius:20px}
+.opt{font-size:16px;min-height:58px;padding:10px 14px}
+.seg button{font-size:14px;padding:6px 4px}
+.goal .art{width:150px;height:140px;right:-14px}
+}
+@media(max-width:380px){.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="17" fill="#3f63e0"/><circle cx="9" cy="8" r="5" fill="#3f63e0"/><circle cx="31" cy="8" r="5" fill="#3f63e0"/><ellipse cx="20" cy="25" rx="11" ry="9" fill="#fff"/><circle cx="14.5" cy="18" r="3" fill="#fff"/><circle cx="25.5" cy="18" r="3" fill="#fff"/><circle cx="15" cy="18.5" r="1.6" fill="#152036"/><circle cx="25" cy="18.5" r="1.6" fill="#152036"/><ellipse cx="20" cy="24" rx="2.6" ry="1.8" fill="#152036"/><path d="M17 28q3 2 6 0" stroke="#152036" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Sprint</span></div>
+  <nav id="nav">
+    <button data-v="practice" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>Practice</button>
+    <button data-v="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>Tests</button>
+    <button data-v="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/></svg>Review</button>
+  </nav>
+  <div class="chips">
+    <button class="chip" id="cs" aria-label="Day streak. View progress"><svg viewBox="0 0 24 24"><path d="M12 2s6 5.5 6 11a6 6 0 0 1-12 0c0-2.6 1.3-4.4 1.3-4.4S8.5 11 10.5 11C10.5 6.5 12 2 12 2z" fill="#ff6a3d"/><path d="M12 13s2.6 2 2.6 4.2a2.6 2.6 0 0 1-5.2 0c0-1.5 1-2.4 1-2.4z" fill="#ffc43d"/></svg><span id="streak">0</span></button>
+    <button class="chip" id="cx" aria-label="Experience points. View progress"><svg viewBox="0 0 24 24"><path d="M13.5 2L4 14h7l-1.5 8L19 10h-7z" fill="#ffc43d"/></svg><span id="xp">0</span><span>XP</span></button>
+    <span class="sep"></span>
+    <button class="ib" id="thm" aria-label="Toggle theme"></button>
+    <button class="ib" id="snd" aria-label="Sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sw" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path id="sx" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+  </div>
+</div></header>
+<main id="app"><p>Loading…</p></main>
+<div class="dlg" id="dlg" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="dh" id="dbox"></div></div>
+
+<script>
+{
+// ================= Exams and topics =================
+const EX={cfa:{n:'CFA',lv:['Level I','Level II','Level III'],lab:'Level'},frm:{n:'FRM',lv:['Part I','Part II'],lab:'Part'},caia:{n:'CAIA',lv:['Level I','Level II'],lab:'Level'},cfp:{n:'CFP',lv:null},gk:{n:'G検定',lv:null}};
+const CFAT={eth:'Ethical and Professional Standards',qm:'Quantitative Methods',eco:'Economics',fsa:'Financial Statement Analysis',cf:'Corporate Finance',eq:'Equities',fi:'Fixed Income',der:'Derivatives and Risk Management',alt:'Alternative Investments',pm:'Portfolio Construction'};
+const PATHS={p_pm:['Portfolio Management','Bond strategies, credit and active equity'],p_pmk:['Private Markets','Private equity, private debt and fund structures'],p_pw:['Private Wealth','Individual clients, tax, estates and longevity']};
+const TOP={
+ cfa1:CFAT,cfa2:CFAT,
+ cfa3:{ac:'Asset Allocation',pc:'Portfolio Construction',pf:'Performance Measurement',dv:'Derivatives and Risk Management',eth:'Ethical and Professional Standards',p_pm:'Portfolio Management (pathway)',p_pmk:'Private Markets (pathway)',p_pw:'Private Wealth (pathway)'},
+ frm1:{fd:'Foundations of Risk Management',qa:'Quantitative Analysis',mp:'Financial Markets and Products',vr:'Valuation and Risk Models'},
+ frm2:{mr:'Market Risk',cr:'Credit Risk',or:'Operational Risk',lt:'Liquidity and Treasury Risk',im:'Risk Management and Investment Management',ci:'Current Issues in Financial Markets'},
+ caia1:{eth:'CAIA Ethical Principles',intro:'Introduction to Alternative Investments',ra:'Real Assets',pe:'Private Equity',pd:'Private Debt',hf:'Hedge Funds',da:'Digital Assets'},
+ caia2:{aa:'Asset Allocation and Portfolio Management',ii:'Institutional Investors',rm:'Risk Management',sp:'Structured Products',esg:'ESG and Sustainable Investing'},
+ cfp:{pc:'Professional Conduct and Regulation',gp:'General Principles of Financial Planning',ri:'Risk Management and Insurance Planning',ip:'Investment Planning',tp:'Tax Planning',rp:'Retirement Savings and Income Planning',ep:'Estate Planning',ps:'Psychology of Financial Planning'},
+ gk:{ai:'人工知能とは',trend:'人工知能をめぐる動向',ml:'機械学習の概要',dl:'ディープラーニングの概要',tech:'ディープラーニングの要素技術',app:'ディープラーニングの応用例',soc:'AIの社会実装に向けて',math:'AIに必要な数理・統計知識',law:'AIに関する法律と契約',eth:'AI倫理・AIガバナンス'}};
+const WEIGHT={cfa1:{eth:[10,15],qm:[11,14],eco:[6,9],fsa:[11,14],cf:[6,9],eq:[11,14],fi:[11,14],der:[6,9],alt:[6,9],pm:[8,12]}};
+const GUIDE={
+ cfa1:['2027 · Level I','Foundations across all ten topics: ethics, quantitative methods, economics, financial statement analysis and more. Calculation questions are generated from templates with new numbers every time.',[['CFA Institute: Level I','https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-i-exam']]],
+ cfa2:['Level II','Applied valuation: residual income, forward rates, option pricing, pension accounting and more.',[['CFA Institute: Level II','https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-ii-exam']]],
+ cfa3:['Level III','Core topics (asset allocation, portfolio construction, performance measurement, derivatives, ethics) plus your chosen pathway. Each mixed round has 7 core questions and 3 from your pathway.',[['CFA Institute: Level III','https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-iii-exam']]],
+ frm1:['FRM Part I','Foundations of risk management, quantitative analysis, financial markets and products, and valuation and risk models. VaR and expected loss questions are generated with new numbers.',[['GARP: FRM','https://www.garp.org/frm']]],
+ frm2:['FRM Part II','Market, credit, operational and liquidity risk, and risk management in investment management.',[['GARP: FRM','https://www.garp.org/frm']]],
+ caia1:['CAIA Level I','Alternative investment foundations: ethics, real assets, private equity, private debt, hedge funds and digital assets.',[['CAIA Association','https://caia.org/']]],
+ caia2:['CAIA Level II','Asset allocation, institutional investors, risk management, structured products and ESG.',[['CAIA Association','https://caia.org/']]],
+ cfp:['CFP (U.S.)','The eight U.S. CFP exam domains. Withdrawal-rate and Rule of 72 questions are generated with new numbers.',[['CFP Board','https://www.cfp.net/']]],
+ gk:['G検定（2024年版シラバス対応）','JDLAのG検定シラバスの全10分野（技術分野8つと法律・倫理分野2つ）から4択問題を出題します。1回10問、正解ごとに10XP。間違えた問題は「復習」に残ります。',[['JDLA：G検定','https://www.jdla.org/certificate/general/']]]};
+
+// ================= Questions =================
+// [id, topic, question, 3 choices, answer index, standard explanation, simple explanation]
+const RAW={
+cfa1:[
+['e1','eth','An analyst obtains material nonpublic information (MNPI). What is the most appropriate action?',['Trade on it to maximize client returns','Refrain from trading or recommending the security until the information is public','Trade only with a supervisor’s permission'],1,'Standard II(A), Material Nonpublic Information: members may not act or cause others to act on MNPI until it is public. A supervisor’s approval does not change this.','Don’t trade or recommend on it until it’s public.'],
+['e2','eth','Which statement about priority of transactions (Standard VI(B)) is correct?',['Personal trades may be executed ahead of client trades','Client and employer transactions take priority over those in which the member is a beneficial owner','Order does not matter if trades are placed at the same time'],1,'Client and employer transactions always come before transactions in which the member has a beneficial interest.','Clients and employer first, yourself last.'],
+['e3','eth','Who can claim compliance with the Global Investment Performance Standards (GIPS)?',['An individual portfolio manager','The investment firm as a whole','A single fund'],1,'GIPS compliance can only be claimed on a firm-wide basis, not by individuals or for selected products.','GIPS is claimed by the whole firm.'],
+['e4','eth','Which is a correct use of the CFA designation?',['“He is one of the CFAs at the firm”','“CFA charterholder”','Printing “CFA (expected)” on a business card before passing Level III'],1,'Standard VII(B): CFA is used as an adjective, never as a noun (CFAs), and “expected” or partial designations are prohibited.','Never use CFA as a noun; say “CFA charterholder.”'],
+['e5','eth','A client offers a personal bonus if the portfolio performs well. What should the member do?',['Accept it; no disclosure is needed','Disclose it to the employer in writing and obtain consent','Always decline it'],1,'Standard IV(B), Additional Compensation Arrangements: compensation that may conflict with the employer’s interest requires written disclosure and written consent.','Tell your employer in writing and get its OK.'],
+['e6','eth','After changing an investment recommendation, which response is consistent with Fair Dealing (Standard III(B))?',['Call the largest clients first','Disseminate the change fairly to all affected clients','Tell only the clients who answer the phone'],1,'Members need not reach every client simultaneously, but they must not favor some clients over others and should have systems for fair dissemination.','Don’t favor some clients over others.'],
+['q1','qm','With a 12% stated annual rate compounded monthly, the effective annual rate (EAR) is closest to:',['12.00%','12.36%','12.68%'],2,'EAR = (1 + 0.12/12)^12 − 1 = 1.01^12 − 1 ≈ 12.68%. 12.36% would be semiannual compounding.','1% a month compounded 12 times ≈ 12.68%.'],
+['q2','qm','For a normal distribution, approximately what share of outcomes lies within ±1 standard deviation of the mean?',['50%','68%','95%'],1,'About 68% lies within ±1σ, 95% within ±2σ and 99.7% within ±3σ.','68 / 95 / 99.7 for 1, 2 and 3 σ.'],
+['q3','qm','A Type I error is:',['Rejecting a true null hypothesis','Failing to reject a false null hypothesis','Accepting the alternative hypothesis'],0,'A Type I error rejects a true null; its probability is the significance level α. Failing to reject a false null is a Type II error.','Saying “false” when the null is actually true.'],
+['q4','qm','What is the present value of 1,000 received in 3 years at a 5% annual discount rate?',['857.14','863.84','950.00'],1,'PV = 1,000 ÷ 1.05^3 = 1,000 ÷ 1.157625 ≈ 863.84.','Divide 1,000 by 1.05 three times: 863.84.'],
+['q5','qm','For a unimodal, positively (right) skewed distribution, which relationship usually holds?',['Mean < median < mode','Mean = median = mode','Mean > median > mode'],2,'The long right tail pulls the mean up, so mean > median > mode.','The right tail drags the mean to the right.'],
+['q6','qm','If the sample size is quadrupled, the standard error of the sample mean:',['Falls to one-quarter','Falls to one-half','Stays the same'],1,'Standard error = σ/√n. Quadrupling n doubles √n, so the standard error halves.','√4 = 2, so it halves.'],
+['c1','eco','If demand is price elastic (elasticity greater than 1), cutting the price will cause total revenue to:',['Increase','Decrease','Stay the same'],0,'With elastic demand, the percentage rise in quantity exceeds the percentage fall in price, so total revenue rises.','Sales rise by more than the price falls.'],
+['c2','eco','Which is an example of expansionary monetary policy?',['Raising the policy rate','Cutting the policy rate','Cutting government spending'],1,'Expansionary monetary policy lowers the policy rate or buys assets. Cutting spending is contractionary fiscal policy.','Easing means lower rates.'],
+['c3','eco','In long-run equilibrium under perfect competition, a firm’s economic profit is:',['Positive','Zero','Negative'],1,'Free entry and exit drive economic profit to zero in the long run (accounting profit can still be positive).','Free entry competes away excess profit.'],
+['c4','eco','USD/JPY (yen per dollar) moves from 150 to 140. Which statement is correct?',['The yen appreciated against the dollar','The yen depreciated against the dollar','The dollar appreciated against the yen'],0,'Fewer yen are needed to buy one dollar, so the yen appreciated and the dollar depreciated.','Fewer yen buy a dollar: stronger yen.'],
+['c5','eco','Which is a leading economic indicator?',['Initial jobless claims','Average duration of unemployment','Industrial production'],0,'Initial jobless claims lead the cycle, industrial production is coincident, and the average duration of unemployment is lagging.','New jobless claims move before the economy does.'],
+['c6','eco','All else equal, a depreciation of the domestic currency tends to make exports:',['Rise','Fall','Unchanged'],0,'A weaker currency makes domestic goods cheaper for foreign buyers, so exports tend to rise.','Cheaper abroad, so they sell more.'],
+['f1','fsa','Under US GAAP, interest paid is classified in the cash flow statement as:',['Operating activities','Investing activities','Financing activities'],0,'US GAAP classifies interest paid as operating. IFRS allows operating or financing.','US GAAP: interest paid is operating.'],
+['f2','fsa','In a period of rising prices, FIFO compared with LIFO results in cost of goods sold that is:',['Higher','Lower','The same'],1,'FIFO expenses the oldest (cheaper) inventory first, so COGS is lower and profit higher when prices rise.','Older, cheaper inventory hits COGS first.'],
+['f3','fsa','Current assets are 500, current liabilities 250 and inventory 100. The quick ratio is:',['2.0','1.6','0.4'],1,'Quick ratio = (current assets − inventory) ÷ current liabilities = 400 ÷ 250 = 1.6. The current ratio is 2.0.','Leave out inventory: 400 ÷ 250 = 1.6.'],
+['f4','fsa','The three-part DuPont analysis breaks ROE into:',['Net profit margin × total asset turnover × financial leverage','Operating margin × interest burden × tax burden','ROA × debt ratio × payout ratio'],0,'ROE = NI/Sales × Sales/Assets × Assets/Equity. The five-part version also separates tax and interest burden.','Margin × turnover × leverage.'],
+['f5','fsa','Switching from straight-line to accelerated depreciation will make first-year net income:',['Higher','Lower','Unchanged'],1,'Accelerated methods record more depreciation early, so first-year income falls.','More expense up front, less profit.'],
+['f6','fsa','Under IFRS, research and development costs are treated as follows:',['Both research and development are capitalized','Research is expensed; development is capitalized if certain criteria are met','Both are always expensed'],1,'IFRS expenses research and capitalizes development once criteria are met. US GAAP generally expenses both.','Research: expense. Development: asset if criteria met.'],
+['k1','cf','Equity 60%, debt 40%, cost of equity 10%, cost of debt 5%, tax rate 30%. The WACC is:',['7.4%','8.0%','7.0%'],0,'WACC = 0.6 × 10% + 0.4 × 5% × (1 − 0.3) = 6.0% + 1.4% = 7.4%.','Use the after-tax cost of debt: 7.4%.'],
+['k2','cf','For mutually exclusive projects where NPV and IRR rankings conflict, which should be preferred?',['NPV','IRR','Payback period'],0,'NPV measures the direct increase in firm value, so it is preferred when rankings conflict.','When in doubt, use NPV.'],
+['k3','cf','A company with high operating leverage has:',['A high proportion of variable costs','A high proportion of fixed costs','A high proportion of debt'],1,'Operating leverage comes from fixed operating costs. Debt drives financial leverage.','More fixed costs, more operating leverage.'],
+['k4','cf','Under Modigliani–Miller Proposition I without taxes, capital structure affects firm value:',['Positively: more debt raises value','Not at all','Negatively: more debt lowers value'],1,'In perfect markets without taxes or distress costs, capital structure is irrelevant to firm value.','No taxes, no effect.'],
+['k5','cf','DIO is 40 days, DSO 30 days and DPO 25 days. The cash conversion cycle is:',['95 days','45 days','35 days'],1,'CCC = DIO + DSO − DPO = 40 + 30 − 25 = 45 days.','Inventory + receivables − payables = 45.'],
+['k6','cf','The conflict between shareholders (principals) and managers (agents) is called:',['The agency problem','Moral licensing','Adverse selection'],0,'Managers may act in their own interest instead of shareholders’: the principal–agent or agency problem.','Agents serving themselves.'],
+['s1','eq','Next year’s dividend is 2.0, required return 8% and constant growth 3%. The Gordon growth model value is:',['40.0','25.0','41.2'],0,'P0 = D1 ÷ (r − g) = 2.0 ÷ (0.08 − 0.03) = 40.','2.0 ÷ 5% = 40.'],
+['s2','eq','In a semi-strong-form efficient market:',['Analyzing public information cannot earn consistent abnormal returns','Even insider information cannot earn abnormal returns','Analysis of past prices earns abnormal returns'],0,'Semi-strong efficiency means all public information is in the price. The strong form includes private information too.','Public news is already in the price.'],
+['s3','eq','Which is a feature of preferred stock?',['It ranks below common stock for dividends','It ranks ahead of common stock for dividends and liquidation','It usually has stronger voting rights than common stock'],1,'Preferred shares rank ahead of common for dividends and residual claims but usually have limited or no voting rights.','Paid before common shareholders.'],
+['s4','eq','A market-capitalization-weighted index:',['Is driven most by large-cap stocks','Gives every stock equal influence','Is driven most by high-priced stocks'],0,'Larger companies carry larger weights. High-priced stocks dominate a price-weighted index such as the Dow.','Big companies move it most.'],
+['s5','eq','An investor buys on margin with a 40% initial margin requirement. The leverage ratio is:',['1.4×','2.5×','4.0×'],1,'Leverage ratio = 1 ÷ margin = 1 ÷ 0.40 = 2.5×.','1 ÷ 0.4 = 2.5×.'],
+['s6','eq','A buy limit order:',['Executes only at the limit price or lower','Executes immediately at the best available price','Becomes a market order above the limit'],0,'A buy limit order fills only at the limit price or better (lower).','Never pay more than your limit.'],
+['b1','fi','When market interest rates rise, what typically happens to the price of an existing fixed-rate bond?',['It increases','It stays the same','It decreases'],2,'Bond prices and yields move in opposite directions. Higher rates make the existing lower coupon less attractive, so the price falls.','Rates up, prices down.'],
+['b2','fi','A bond has a modified duration of 7. Its yield rises by 50 bp. The approximate price change is:',['−3.5%','−7.0%','+3.5%'],0,'%ΔP ≈ −ModDur × Δy = −7 × 0.005 = −3.5%.','7 × 0.5% = 3.5% drop.'],
+['b3','fi','A bond trades at a premium to par when:',['Coupon rate > yield to maturity','Coupon rate < yield to maturity','Coupon rate = yield to maturity'],0,'A coupon above the market yield makes the bond worth more than par.','Pays more than market, costs more than par.'],
+['b4','fi','The value of a callable bond equals:',['Straight bond value + value of the call option','Straight bond value − value of the call option','Straight bond value'],1,'The issuer holds the call, which hurts the investor, so the callable bond is worth less than an otherwise identical straight bond.','The issuer’s option is subtracted.'],
+['b5','fi','A 5-year zero-coupon bond with par 100 yields 4% (annual compounding). Its price is:',['80.00','82.19','96.15'],1,'Price = 100 ÷ 1.04^5 = 100 ÷ 1.21665 ≈ 82.19.','Discount 100 for five years: 82.19.'],
+['b6','fi','The lowest investment-grade rating on the S&P scale is:',['BBB−','BB+','A−'],0,'Investment grade is BBB− (Baa3 at Moody’s) and above; BB+ and below is high yield.','BBB− is the cutoff.'],
+['d1','der','The buyer of a call option has:',['An obligation to buy the underlying','The right, but not the obligation, to buy the underlying','The right to sell the underlying'],1,'Option buyers hold rights; sellers carry obligations. The right to sell is a put.','A call is the right to buy.'],
+['d2','der','Which expression is put–call parity? (c = call, p = put, S = spot, PV(X) = PV of strike)',['c + PV(X) = p + S','c + S = p + PV(X)','c − p = PV(X) − S'],0,'A fiduciary call (c + PV(X)) and a protective put (p + S) have identical payoffs, so their prices are equal.','Call + cash = put + stock.'],
+['d3','der','How do futures differ from forwards?',['Futures are customizable OTC contracts','Futures trade on exchanges and are marked to market daily','Futures carry more counterparty risk'],1,'Futures are standardized, exchange-traded and settled daily through a clearinghouse, which reduces credit risk.','Exchange-traded, settled daily.'],
+['d4','der','In an interest rate swap, the pay-fixed, receive-floating party benefits when rates:',['Rise','Fall','Stay unchanged'],0,'Higher rates increase the floating payments received while the fixed payments stay the same.','Receiving floating gains when rates rise.'],
+['d5','der','A call with strike 50 on a stock at 55 has a premium of 7. Its time value is:',['5','2','7'],1,'Intrinsic value = 55 − 50 = 5. Time value = premium − intrinsic = 7 − 5 = 2.','7 minus intrinsic value 5 = 2.'],
+['d6','der','A protective put consists of:',['Long stock + long put','Long stock + short call','Short put + long call'],0,'Owning the stock and buying a put limits downside. Long stock plus a short call is a covered call.','Own the stock, insure it with a put.'],
+['a1','alt','The classic “2 and 20” hedge fund fee structure means:',['2% management fee and 20% incentive fee','20% management fee and 2% incentive fee','2% sales load and 20% redemption fee'],0,'A 2% annual management fee on assets plus a 20% incentive fee on profits.','2% of assets plus 20% of profits.'],
+['a2','alt','A hurdle rate is:',['The minimum return before the manager earns an incentive fee','The highest previous fund value','The period when redemptions are not allowed'],0,'Incentive fees apply only to returns above the hurdle. The highest prior value is the high-water mark; the no-redemption period is the lockup.','No incentive fee until this return is beaten.'],
+['a3','alt','A common drawback of direct real estate investment is:',['Low liquidity','No inflation protection','No diversification benefit'],0,'High transaction costs and long sale times make direct real estate illiquid.','Hard to sell quickly.'],
+['a4','alt','When a commodity futures curve is in contango (near < far), the roll yield is:',['Positive','Negative','Zero'],1,'Rolling means selling the cheaper near contract and buying the pricier far one, so roll yield is negative. The opposite is backwardation.','Sell low, buy high: negative.'],
+['a5','alt','A leveraged buyout (LBO) in private equity:',['Uses substantial borrowing to acquire a company','Makes small investments in start-ups','Short sells listed stocks'],0,'LBOs finance most of the purchase with debt. Early-stage investing is venture capital.','Buying a company with borrowed money.'],
+['a6','alt','The main reason to add alternative investments to traditional assets is:',['Often low correlation with traditional assets','High liquidity','Low fees'],0,'Diversification from low correlation is the key benefit; illiquidity and high fees are common drawbacks.','They move differently from stocks and bonds.'],
+['p1','pm','Which risk can be eliminated through diversification?',['Systematic risk','Unsystematic (company-specific) risk','Market risk'],1,'Company-specific risks offset each other as holdings increase. Market-wide risk cannot be diversified away.','Only company-specific risk.'],
+['p2','pm','Risk-free rate 3%, beta 1.2, market risk premium 5%. The CAPM expected return is:',['9.0%','8.0%','9.6%'],0,'E(R) = 3% + 1.2 × 5% = 9.0%. The premium is already Rm − Rf, so don’t subtract Rf again.','3% + 1.2 × 5% = 9%.'],
+['p3','pm','A portfolio earns 10% with 16% volatility. The risk-free rate is 2%. Its Sharpe ratio is:',['0.50','0.63','0.08'],0,'Sharpe = (10% − 2%) ÷ 16% = 0.50.','8% extra return ÷ 16% risk = 0.5.'],
+['p4','pm','The two main components of an investment policy statement (IPS) are:',['Objectives (risk and return) and constraints','A stock list and trade timing','A benchmark and fees'],0,'An IPS sets return and risk objectives and the constraints: liquidity, time horizon, taxes, legal and unique circumstances.','Objectives and constraints.'],
+['p5','pm','In a two-asset portfolio, diversification benefits arise when the correlation is:',['Less than +1','Exactly +1','Greater than 0'],0,'With correlation below +1, portfolio standard deviation is less than the weighted average of the assets’ standard deviations.','Anything short of moving in lockstep helps.'],
+['p6','pm','A portfolio on the efficient frontier:',['Has the highest expected return for its level of risk','Is the single lowest-risk portfolio','Is the one optimal portfolio for every investor'],0,'The frontier is the set of portfolios with the highest expected return at each risk level. Which one is optimal depends on the investor’s risk preference.','Best return for its risk.']],
+cfa2:[
+['eq1','eq','A firm earns a stable 16% ROE and faces a 10% cost of equity. Under clean surplus accounting, persistent growth in book equity should do what to residual income?',['Increase it','Decrease it','Leave it unchanged'],0,'Residual income = (ROE − r) × beginning book value. With ROE above r, a growing book value raises residual income.','ROE beats the cost, so more book means more RI.'],
+['eq2','eq','Net income is 12, beginning book value 100 and cost of equity 10%. Residual income is:',['2','12','10'],0,'RI = NI − (beginning BV × r) = 12 − 100 × 10% = 2.','12 minus a 10 equity charge = 2.'],
+['fi1','fi','The 1-year spot rate is 2% and the 2-year spot rate is 3%. The 1-year forward rate one year from now is closest to:',['4.01%','2.50%','3.00%'],0,'(1.03)^2 = (1.02)(1 + f), so f = 1.0609 ÷ 1.02 − 1 ≈ 4.01%.','Strip out year one: about 4.01%.'],
+['fi2','fi','When valuing a callable bond on a binomial interest rate tree, at each node you:',['Use the lower of the node value and the call price','Use the higher of the node value and the call price','Ignore the call price'],0,'The issuer calls when the value exceeds the call price, so the call price caps each node’s value.','The call price is a ceiling.'],
+['dv1','der','At initiation, the value of a forward contract entered at a fair price is:',['Zero','The forward price','The spot price'],0,'A fairly priced forward favors neither side at inception, so its value is zero.','Nobody is ahead at the start.'],
+['dv2','der','In the Black–Scholes–Merton model, the delta of a European call on a non-dividend-paying stock is:',['N(d1)','N(d2)','N(−d1)'],0,'Call delta is N(d1). N(d2) is the risk-neutral probability of exercise.','Call delta = N(d1).'],
+['fs1','fsa','An investor has significant influence over an investee (typically 20–50% of voting power). The investment is accounted for using:',['The equity method','Consolidation','Fair value through profit or loss'],0,'Significant influence uses the equity method; control (usually over 50%) requires consolidation.','20–50%: equity method.'],
+['fs2','fsa','In a defined benefit plan, raising the discount rate will make the projected benefit obligation (PBO):',['Decrease','Increase','Stay unchanged'],0,'Discounting future benefits at a higher rate lowers their present value, so the PBO falls.','Higher discount rate, smaller obligation.'],
+['cf1','cf','Under MM Proposition I with taxes, an unlevered firm is worth 500, debt is 200 and the tax rate 25%. The levered firm is worth:',['550','500','700'],0,'VL = VU + tD = 500 + 0.25 × 200 = 550.','Add the 50 tax shield: 550.'],
+['qm1','qm','A multiple regression has a high R² and a significant F-test, but none of the individual t-statistics are significant. The most likely problem is:',['Multicollinearity','Serial correlation','Heteroskedasticity'],0,'Highly correlated regressors inflate coefficient standard errors, shrinking t-stats even though the model explains a lot overall.','The independent variables overlap too much.'],
+['qm2','qm','A time series has a unit root. The usual remedy is to:',['First-difference the series','Just take logs','Estimate an AR(1) as is'],0,'A unit root makes the series nonstationary; differencing makes it stationary before modeling.','Difference it to make it stationary.'],
+['ec1','eco','If covered interest parity holds, the currency with the higher interest rate will trade at a forward:',['Discount','Premium','Rate equal to spot'],0,'The higher-yielding currency trades at a forward discount that offsets the interest differential.','Higher rate, cheaper in the forward market.'],
+['et1','eth','When relying on third-party research, Standard V(A) Diligence and Reasonable Basis requires the member to:',['Make reasonable efforts to confirm the research is sound','Fully recompute and verify all of it','Never rely on third-party research'],0,'Third-party research can be used after reasonable checks on its soundness; full re-verification is not required.','Check it’s reasonable; no need to redo it.'],
+['al1','alt','A property has NOI of 1,000,000 and the cap rate is 5%. Its value under direct capitalization is:',['20,000,000','5,000,000','50,000,000'],0,'Value = NOI ÷ cap rate = 1,000,000 ÷ 0.05 = 20,000,000.','1,000,000 ÷ 5% = 20,000,000.'],
+['pm1','pm','A key assumption of arbitrage pricing theory (APT) is that:',['No arbitrage opportunities exist','The market portfolio is efficient','All investors share the same utility function'],0,'APT explains returns with multiple factors and assumes no arbitrage; it does not require CAPM’s market portfolio assumption.','No free lunch.']],
+cfa3:[
+['c1','ac','Strategic asset allocation is best described as:',['The long-term policy mix designed to meet objectives','A temporary shift based on a short-term market view','Individual security selection'],0,'Strategic allocation is the long-run policy portfolio built from objectives and constraints. Temporary deviations are tactical allocation.','The long-term base mix.'],
+['c2','ac','The main objective of liability-driven investing (LDI) is to:',['Manage the volatility of the surplus (assets minus liabilities)','Maximize absolute asset returns','Maximize liquidity'],0,'LDI starts from the liabilities and manages surplus risk.','Keep assets in step with liabilities.'],
+['c3','ac','Which is generally true of rebalancing corridors?',['Higher transaction costs justify wider corridors','Higher transaction costs justify narrower corridors','Higher volatility justifies wider corridors'],0,'Costly-to-trade assets get wider corridors to avoid frequent trading. Higher volatility usually calls for narrower corridors to limit drift.','Expensive to trade, trade less often.'],
+['c4','pc','Active return is 2% and active risk (tracking error) is 4%. The information ratio is:',['0.50','2.00','0.08'],0,'IR = active return ÷ active risk = 2% ÷ 4% = 0.5.','2% ÷ 4% = 0.5.'],
+['c5','pc','The standard deviation of the difference between portfolio and benchmark returns is called:',['Tracking error','The Sharpe ratio','Downside deviation'],0,'The volatility of active return is tracking error, or active risk.','How much you wander from the benchmark.'],
+['c6','pf','In Brinson attribution, the effect of holding different sector weights than the benchmark is the:',['Allocation effect','Selection effect','Interaction effect'],0,'Different sector weights create the allocation effect; different holdings within sectors create the selection effect.','Which sectors you overweighted.'],
+['c7','pf','Time-weighted returns are preferred for evaluating managers because they:',['Are not affected by the timing of client cash flows','Are easier to calculate','Reflect the size of cash flows'],0,'Managers usually don’t control client contributions and withdrawals, so a measure that removes their effect is fairer.','Client deposits and withdrawals don’t distort it.'],
+['c8','dv','To temporarily reduce the beta of an equity portfolio, the most appropriate trade is to:',['Sell equity index futures','Buy equity index futures','Buy call options'],0,'Selling index futures reduces market exposure and therefore beta.','Sell futures to cut market exposure.'],
+['c9','dv','A collar on a stock position consists of:',['Buying a put and selling a call','Selling a put and buying a call','Buying both a put and a call'],0,'The long put protects the downside and the short call’s premium funds it, at the cost of capping upside.','The sold call pays for the protective put.'],
+['c10','eth','Under GIPS, a composite is:',['An aggregation of portfolios with similar objectives or strategies','The sum of all firm assets','A single representative portfolio'],0,'A composite groups discretionary portfolios managed to a similar strategy; performance is presented at this level.','A group of same-strategy portfolios.'],
+['m1','p_pm','The basic condition for immunizing a liability is to:',['Match the asset duration to the liability duration','Maximize the asset coupon','Hold only short-term bonds'],0,'Matching duration (and present value) offsets the effect of rate changes on assets and liabilities.','Match durations.'],
+['m2','p_pm','Bullet and barbell portfolios have the same duration. If the yield curve flattens, which generally does better?',['The barbell','The bullet','Neither'],0,'Flattening lowers long rates relative to short rates, favoring the barbell, which also has more convexity.','The barbell’s long bonds benefit.'],
+['m3','p_pm','The main aim of a market-neutral long–short equity strategy is to:',['Neutralize market exposure and earn returns from security selection','Capture as much market upside as possible','Earn only dividend income'],0,'Long and short positions offset market exposure, leaving returns driven by stock selection.','Profit from stock picking, not the market.'],
+['k1','p_pmk','The private equity “J-curve” describes returns that are:',['Negative early because of fees and costs, then turn positive','Highest early, then decline','Constant over time'],0,'Fees and investment costs come first, so cumulative returns dip before value creation and exits lift them.','Down first, then up.'],
+['k2','p_pmk','A limited partner (LP) in a private equity fund is:',['An investor whose liability is limited to its commitment','The manager with unlimited liability','The portfolio company’s management'],0,'LPs supply capital with limited liability; the general partner (GP) manages the fund.','The money provider, liable only for what it commits.'],
+['k3','p_pmk','Direct lending usually offers higher yields than public bonds mainly because of:',['A premium for illiquidity and complexity','Lower credit risk','Government guarantees'],0,'Investors are paid for illiquidity and the complexity of privately negotiated loans.','Paid extra for being hard to sell.'],
+['w1','p_pw','Human capital (the present value of future labor income) is usually largest:',['Early in a career','Just before retirement','After retirement'],0,'With more working years ahead, the present value of future earnings is highest early in a career.','Younger people have more earning years left.'],
+['w2','p_pw','Under asset location principles, which asset generally belongs in a tax-deferred or tax-exempt account?',['An asset producing income taxed every year, such as interest','A long-held equity index fund','A municipal bond that is already tax-exempt'],0,'Sheltering assets whose income is taxed annually gives the biggest benefit from tax deferral.','Shelter what gets taxed every year.'],
+['w3','p_pw','The most direct way to manage longevity risk (outliving one’s assets) is:',['Buying a life annuity','Holding Treasury bills','Buying term life insurance'],0,'A life annuity pays for as long as the person lives, transferring longevity risk to the insurer.','Income that lasts for life.']],
+frm1:[
+['f1','fd','Who holds final responsibility for approving a firm’s risk appetite?',['The board of directors','The trading desk','The external auditor'],0,'Risk appetite is part of strategy; the board approves it and management operates within it.','The board sets it.'],
+['f2','fd','The Treynor ratio is:',['(Rp − Rf) ÷ βp','(Rp − Rf) ÷ σp','(Rp − Rf) ÷ tracking error'],0,'Treynor measures excess return per unit of systematic risk (beta). Dividing by σ gives the Sharpe ratio.','Excess return divided by beta.'],
+['f3','qa','Daily losses are independent with the same finite variance. An analyst multiplies the sample size by nine. What happens to the standard error of the mean?',['It falls to one-third','It falls to one-ninth','It remains unchanged'],0,'Standard error = σ/√n. √9 = 3, so it falls to one-third.','√9 = 3, so one-third.'],
+['f4','qa','Two random variables have zero correlation. Which is true?',['They have no linear relationship but need not be independent','They must be independent','They must be negatively related'],0,'Correlation measures linear dependence only; nonlinear dependence can remain. Independence implies zero correlation, not the reverse.','No straight-line relationship, that’s all.'],
+['f5','qa','In an EWMA volatility model, increasing the decay factor λ makes the estimate:',['Weight past data more and react more slowly','Weight recent data more and react faster','Unchanged'],0,'A larger λ puts more weight on the previous estimate, so new returns move it less.','Bigger λ, slower to react.'],
+['f6','mp','Basis in futures markets is commonly defined as:',['Spot price − futures price','Futures price − strike price','Futures price ÷ spot price'],0,'Basis is usually spot minus futures and converges to zero at expiry.','The gap between spot and futures.'],
+['f7','mp','The main role of a central counterparty (CCP) is to:',['Stand between buyers and sellers and reduce counterparty risk','Set market prices','Act as a government guarantor of all losses'],0,'A CCP becomes the counterparty to both sides and manages risk with margin and daily settlement.','It sits in the middle to absorb default risk.'],
+['f8','vr','Which is true of expected shortfall (ES)?',['It is subadditive and a coherent risk measure','It is always smaller than VaR','It ignores tail losses'],0,'ES averages losses beyond VaR and satisfies subadditivity; at the same confidence level it is at least as large as VaR.','ES is the tail average, so it’s bigger than VaR.'],
+['f9','vr','For a bond with positive convexity:',['Price gains from a rate fall exceed losses from an equal rate rise','Price losses exceed gains','Price does not change with rates'],0,'The convex price–yield curve means gains from falling rates exceed losses from rising rates of the same size.','Gains are bigger than losses.']],
+frm2:[
+['g1','mr','A VaR backtest shows far more exceptions (losses above VaR) than expected. This suggests that:',['The model underestimates risk','The model is too conservative','There is no problem'],0,'Too many exceptions mean VaR is too low, so risk is being understated.','Too many breaches: risk is understated.'],
+['g2','mr','A feature of historical simulation VaR is that it:',['Makes no assumption about the return distribution','Assumes a normal distribution','Does not use past data'],0,'It uses actual past returns, so no distribution is assumed, but it cannot capture events absent from the history.','It just replays the past.'],
+['g3','cr','Credit valuation adjustment (CVA) is:',['An adjustment to derivative value for counterparty credit risk','A capital charge for market risk','The liquidity coverage ratio'],0,'CVA reduces a derivative’s value by the expected loss from counterparty default.','A discount for the chance the counterparty defaults.'],
+['g4','cr','Economic capital for credit risk is mainly held to cover:',['Unexpected loss (UL)','Expected loss (EL)','Fee income'],0,'Expected loss is covered by pricing and provisions; capital absorbs unexpected loss.','Capital is for the surprises.'],
+['g5','or','Under Basel, operational risk includes losses from:',['Inadequate or failed internal processes, people and systems, or external events','Interest rate changes','Counterparty default'],0,'Operational risk is loss from failed processes, people or systems, or from external events, and includes legal risk.','Failures of processes, people or systems.'],
+['g6','lt','The liquidity coverage ratio (LCR) is defined as:',['High-quality liquid assets ÷ net cash outflows over 30 days','Capital ÷ risk-weighted assets','Available stable funding ÷ required stable funding'],0,'The LCR tests whether HQLA cover 30 days of stressed net outflows (at least 100%). The last option is the NSFR.','Enough liquid assets for 30 stressed days.'],
+['g7','im','Risk budgeting means:',['Allocating a total risk budget across managers or assets and monitoring it','Setting allocations from return targets only','Taking no risk at all'],0,'The total acceptable risk is set and then divided among strategies or managers.','Share out the risk you can afford.'],
+['g8','ci','Climate-related financial risks are usually grouped into:',['Physical risk and transition risk','Interest rate risk and FX risk','Credit risk and liquidity risk'],0,'Physical risk comes from weather and climate events; transition risk comes from policy, technology and market shifts toward low carbon.','The weather itself, and the shift to low carbon.']],
+caia1:[
+['h1','eth','A fund discovers that a client report understated expenses materially. Which response best supports transparent communication?',['Send a timely correction with its impact','Amend the figures in next year’s report','Ignore it unless clients ask'],0,'Material errors should be corrected promptly and their impact disclosed to clients.','Correct it now and explain the impact.'],
+['h2','eth','Which response to a conflict of interest is consistent with ethical principles?',['Disclose it and manage it appropriately','Handle it without telling clients','Ignore it if it is profitable'],0,'Even unavoidable conflicts must be disclosed and managed.','Disclose and manage.'],
+['h3','intro','Smoothed returns from appraisal-based valuations tend to:',['Understate volatility and correlation with other assets','Overstate volatility','Have no effect'],0,'Appraisals adjust slowly, smoothing returns so that risk and correlations look lower than they are.','Prices look calmer than they really are.'],
+['h4','intro','A distribution with positive excess kurtosis has:',['Fatter tails than the normal distribution','Asymmetry','A mean above the median'],0,'Positive excess kurtosis means extreme outcomes are more likely than under a normal distribution.','Extreme events are more likely.'],
+['h5','ra','The total return on a commodity futures index is made up of:',['Spot return + roll return + collateral yield','Dividends + capital gains','Coupon + pull to par'],0,'Futures need only margin, so the remaining collateral earns a yield that adds to spot and roll returns.','Spot, roll and collateral.'],
+['h6','ra','A return source specific to timberland investing is:',['Biological growth of the trees','Coupon income','Roll yield'],0,'Trees grow in volume and value over time, adding return even when timber prices are flat.','The trees keep growing.'],
+['h7','pe','The correct order of venture capital stages is:',['Seed → early stage → late stage','Late stage → early stage → seed','Early stage → seed → mezzanine'],0,'Seed funds the idea, early stage the launch and late stage the expansion.','Seed, start, scale.'],
+['h8','pe','The tendency of private equity funds to show negative cumulative returns early on is called:',['The J-curve effect','The high-water mark','Contango'],0,'Fees and costs come before value creation, so the return path looks like a J.','Down first, then up: a J.'],
+['h9','pd','Mezzanine debt ranks:',['Below senior debt and above equity','Above senior debt','Below equity'],0,'Mezzanine sits between senior debt and equity, which is why it yields more than senior loans.','After senior, before equity.'],
+['h10','hf','The most common strategy among managed futures funds (CTAs) is:',['Trend following','Merger arbitrage','Distressed investing'],0,'Most CTAs run systematic strategies that follow price trends in futures markets.','Ride the trend.'],
+['h11','hf','In a stock-for-stock merger, the typical merger arbitrage position is:',['Long the target, short the acquirer','Short the target, long the acquirer','Long both'],0,'The trade captures the spread that closes when the deal completes: long the target, short the acquirer.','Buy the target, short the buyer.'],
+['h12','da','Under proof of stake (PoS), validators are chosen:',['In proportion to the crypto assets they stake','By competing on computing power','By a central administrator'],0,'PoS selects validators based on stake. Competing on computation is proof of work (PoW).','By how much they stake.']],
+caia2:[
+['i1','aa','A feature of the endowment model is:',['A high allocation to illiquid assets thanks to a perpetual horizon','Mostly Treasury bills','No equity holdings'],0,'A perpetual horizon lets endowments hold large amounts of private equity, hedge funds and other illiquid assets.','Forever investors can hold hard-to-sell assets.'],
+['i2','aa','Risk parity allocates so that:',['Each asset contributes equally to portfolio risk','Each asset has equal capital','The highest-return asset dominates'],0,'Weights are set so risk contributions, not dollar amounts, are equal.','Equal risk, not equal money.'],
+['i3','ii','A defined benefit pension’s funded ratio is:',['Plan assets ÷ plan liabilities','Plan liabilities ÷ plan assets','Contributions ÷ benefits paid'],0,'It shows how much of the liabilities the assets cover; below 100% means underfunded.','Assets as a share of liabilities.'],
+['i4','rm','For an investor with unfunded private equity commitments, a key liquidity risk is:',['Not having cash to meet future capital calls','Falling interest rates','Currency moves'],0,'Capital calls are hard to predict, and lacking cash when one arrives is a serious problem.','Not having cash when the GP calls.'],
+['i5','sp','Which CDO tranche absorbs losses first?',['The equity tranche','The senior tranche','The mezzanine tranche'],0,'Losses hit the most subordinated tranche, equity, first and then move up the structure.','Equity takes the first hit.'],
+['i6','esg','Impact investing seeks:',['Measurable social or environmental impact alongside financial return','No financial return, like a donation','Only to exclude certain industries'],0,'Impact investing intentionally targets measurable impact together with a financial return.','Do good and earn a return.'],
+['i7','esg','Negative screening means:',['Excluding certain industries or companies','Selecting only top ESG scorers','Engaging with companies to drive change'],0,'It removes investments that fail set criteria, such as tobacco or weapons. Dialogue with companies is engagement.','Leave certain sectors out.']],
+cfp:[
+['z1','pc','When does a CFP professional’s fiduciary duty apply?',['Whenever providing financial advice','Only to fee-only clients','Only under a written contract'],0,'Under CFP Board’s Code and Standards, a CFP professional must act in the client’s best interest at all times when providing financial advice.','Whenever giving advice, client first.'],
+['z2','pc','The appropriate response to a material conflict of interest is to:',['Fully disclose it, obtain informed consent and manage it','Handle it without telling the client','Ignore it if small'],0,'Material conflicts must be disclosed, consented to by the client and properly managed.','Disclose, get consent, manage.'],
+['z3','gp','A common guideline for an emergency fund is:',['Three to six months of living expenses','Twice annual income','One week of expenses'],0,'Adjusted for income stability, three to six months of expenses is the usual guideline.','Three to six months of expenses.'],
+['z4','gp','The first step in comprehensive financial planning is to:',['Understand the client’s circumstances and identify goals','Sell a product','Report investment performance'],0,'Planning starts by understanding the client’s personal and financial situation and goals, then analyzing and recommending.','Know the client and their goals first.'],
+['z5','ri','Term life insurance usually costs less than whole life because it:',['Covers a limited period and has no cash value','Always has a smaller death benefit','Has no insurer expenses'],0,'Term insurance provides death protection for a set period with no savings component, so premiums are lower for the same face amount.','No savings part, and it ends.'],
+['z6','ri','The main purpose of long-term disability insurance is to:',['Replace income while unable to work due to illness or injury','Pay medical bills','Pay survivors at death'],0,'It replaces earned income during disability, a key risk for working-age clients.','A paycheck while you can’t work.'],
+['z7','ip','Dollar-cost averaging means:',['Investing a fixed amount at regular intervals','Buying only after prices drop','Buying a fixed number of shares regularly'],0,'A fixed amount buys more shares when prices are low and fewer when they are high.','Same amount, every time.'],
+['z8','ip','Which asset class typically has the highest long-term expected return?',['Equities','Treasury bills','Bank deposits'],0,'Equities carry more risk and so have higher long-run expected returns.','Stocks: more risk, more return.'],
+['z9','tp','A feature of a Roth IRA is:',['After-tax contributions and tax-free qualified withdrawals','Tax-deductible contributions and taxable withdrawals','Earnings taxed every year'],0,'Roth contributions are made after tax and qualified withdrawals, including earnings, are tax-free. Deductible contributions describe a traditional IRA.','Pay tax now, withdraw tax-free later.'],
+['z10','tp','In the U.S., preferential long-term capital gains rates apply to assets held for:',['More than one year','More than six months','More than 30 days'],0,'Gains on assets held more than one year are taxed at long-term rates, lower than ordinary income rates.','Hold over a year for the lower rate.'],
+['z11','rp','Delaying Social Security benefits past full retirement age causes the monthly benefit to:',['Increase until age 70','Decrease','Stay the same'],0,'Delayed retirement credits raise the benefit for each year of delay up to age 70.','Wait, and it grows until 70.'],
+['z12','ep','The main advantage of a revocable living trust is that it:',['Avoids probate','Greatly reduces estate tax','Protects assets from creditors'],0,'Trust assets pass outside probate. Because the trust is revocable, it gives little estate tax or creditor protection.','Skips probate court.'],
+['z13','ep','For retirement accounts and life insurance with named beneficiaries:',['The beneficiary designation generally overrides the will','The will always controls','Probate is always required'],0,'Assets with beneficiary designations pass by contract directly to the beneficiary, outside the will.','The beneficiary form beats the will.'],
+['z14','ps','Feeling losses more strongly than gains of the same size is called:',['Loss aversion','Anchoring','Confirmation bias'],0,'Loss aversion (prospect theory) explains behavior such as reluctance to realize losses.','Losses hurt more than gains feel good.'],
+['z15','ps','Letting an initial number unduly influence a judgment is called:',['Anchoring','Herding','Mental accounting'],0,'Anchoring ties decisions to a reference point, such as the purchase price.','Stuck on the first number.']],
+gk:[
+["a1","ai","1956年に開かれ、「人工知能（Artificial Intelligence）」という言葉が初めて使われた会議はどれか。",["マッカーシー会議","ロチェスター会議","ダートマス会議","チューリング会議"],2,"1956年のダートマス会議で、ジョン・マッカーシーが「Artificial Intelligence」という言葉を初めて使った。ミンスキー、シャノンらも参加した。","AIという言葉はダートマス会議で生まれた。"],
+["a2","ai","人間と機械が文字で会話し、判定者が相手を機械だと見抜けなければ知能があるとみなすテストはどれか。",["チューリングテスト","中国語の部屋","ローブナーテスト","フレームテスト"],0,"アラン・チューリングが1950年に提案した。中国語の部屋はジョン・サールがこのテストへの反論として示した思考実験。","見破れなければ合格、がチューリングテスト。"],
+["a3","ai","ジョン・サールが提唱した「中国語の部屋」が主張していることとして最も適切なものはどれか。",["機械は必ず人間を超える","記号を規則どおり操作できても意味を理解しているとは限らない","中国語は機械翻訳できない","知能は身体がないと生まれない"],1,"マニュアルに従って中国語の質問に正しく答えられても、部屋の中の人は中国語を理解していない。強いAIへの批判として知られる。","答えられることと理解していることは別。"],
+["a4","ai","人間のような心や意識を持つAIを指す言葉として、ジョン・サールが区別したものはどれか。",["弱いAI","特化型AI","強いAI","エキスパートシステム"],2,"強いAIは本当に心を持つAI、弱いAIは心を持たずに知的なふるまいをするAI。現在のAIは弱いAIにあたる。","心を持つのが強いAI。"],
+["a5","ai","人工知能の分類で、制御工学の単純な制御プログラム（エアコンの温度調整など）が当てはまるレベルはどれか。",["レベル2","レベル3","レベル1","レベル4"],2,"レベル1は単純な制御プログラム、レベル2は古典的な人工知能（探索・推論・知識）、レベル3は機械学習を取り入れたAI、レベル4はディープラーニングを取り入れたAI。","決まった動きをするだけならレベル1。"],
+["a6","ai","特徴量を自ら学習するディープラーニングを取り入れた人工知能は、4段階のレベル分けでどれにあたるか。",["レベル2","レベル3","レベル1","レベル4"],3,"レベル3は機械学習でパターンを学ぶが特徴量は人が設計する。レベル4は特徴量自体も学習するディープラーニングを使う。","特徴も自分で見つけるならレベル4。"],
+["a7","ai","AIで実現できたことが「それはもう知能ではない」とみなされる現象を何と呼ぶか。",["AI効果","シンギュラリティ","モラベックのパラドックス","フレーム問題"],0,"仕組みがわかると単なる自動化とみなされ、知能と呼ばれなくなる現象をAI効果という。","できたとたんAI扱いされなくなる。"],
+["a8","ai","1946年に開発された、世界初の汎用電子式コンピュータとされるものはどれか。",["IBM 701","MYCIN","ELIZA","ENIAC"],3,"ENIACは1946年にペンシルベニア大学で開発された。ELIZAは1960年代の対話プログラム、MYCINは1970年代のエキスパートシステム。","最初のコンピュータはENIAC。"],
+["a9","ai","第1次AIブームの中心となった技術はどれか。",["知識表現とエキスパートシステム","生成AI","機械学習と特徴表現学習","探索と推論"],3,"第1次ブーム（1950〜60年代）は探索・推論、第2次（1980年代）は知識表現・エキスパートシステム、第3次（2000年代〜）は機械学習・ディープラーニング。","1次は探索・推論。"],
+["a10","ai","第2次AIブームの中心となった技術はどれか。",["ディープラーニング","モンテカルロ木探索","エキスパートシステム","強化学習"],2,"1980年代、専門家の知識をルールとして入れたエキスパートシステムが盛んに作られた。知識の獲得が難しく（知識獲得のボトルネック）ブームは終わった。","2次は専門家の知識を入れたシステム。"],
+["a11","ai","第1次AIブームが終わった主な理由として最も適切なものはどれか。",["迷路やパズルのようなトイ・プロブレムは解けても現実の複雑な問題は解けなかった","計算機が高価になりすぎた","法規制で研究が禁止された","インターネットが普及しなかった"],0,"ルールとゴールが明確な問題は解けたが、現実の問題には対応できないことがわかり、期待がしぼんだ。","おもちゃの問題しか解けなかった。"],
+["a12","ai","第3次AIブームのきっかけの一つとなった、2012年の画像認識コンテストILSVRCで圧勝したモデルはどれか。",["AlexNet","LeNet","ResNet","VGG"],0,"トロント大学のヒントンらのチームがAlexNetで誤り率を大きく下げて優勝し、ディープラーニングが注目を集めた。","2012年の主役はAlexNet。"],
+["a13","ai","人工知能が人間の知能を超え、技術の進歩が予測できなくなる時点を何と呼ぶか。",["トイ・プロブレム","オントロジー","AI効果","シンギュラリティ（技術的特異点）"],3,"レイ・カーツワイルは2045年に到来すると予想した。技術的特異点ともいう。","AIが人間を超える転換点。"],
+["a14","ai","「人間にとって難しい高度な推論は機械には簡単で、子どもでもできる知覚や運動は機械には難しい」という指摘を何と呼ぶか。",["チューリングテスト","モラベックのパラドックス","フレーム問題","シンボルグラウンディング問題"],1,"ハンス・モラベックらが指摘した。チェスより歩く・見るほうが機械には難しい。","人間に簡単なことほど機械には難しい。"],
+["a15","ai","1960年代に作られ、相手の発言を言い換えて返すだけで人間らしく見えた対話プログラムはどれか。",["DENDRAL","MYCIN","ELIZA","Watson"],2,"ジョセフ・ワイゼンバウムが開発したELIZAは、精神科医の会話をまねた。人がプログラムに人間らしさを感じてしまう現象をイライザ効果という。","オウム返しで会話したELIZA。"],
+["b1","trend","迷路の探索で、根に近いノードから横方向に順に調べていく方法はどれか。",["深さ優先探索","ミニマックス法","幅優先探索","モンテカルロ法"],2,"幅優先探索は最短経路を見つけられるがメモリを多く使う。深さ優先探索は行けるところまで進んでから戻るので、メモリは少ないが最短とは限らない。","近い順に全部見るのが幅優先。"],
+["b2","trend","深さ優先探索の特徴として正しいものはどれか。",["評価関数を必ず使う","メモリ使用量は少ないが、最短の解が見つかるとは限らない","必ず最短の解を見つける","メモリ使用量が最も多い"],1,"一本の道を深く進み、行き止まりで戻る。記憶すべきノードが少ない反面、最初に見つけた解が最短とは限らない。","どんどん奥へ進む。省メモリだが遠回りもある。"],
+["b3","trend","ハノイの塔のような問題を、状態の移り変わりとして木構造で表して解く手法を何と呼ぶか。",["ベイジアンネットワーク","探索木","意味ネットワーク","決定木"],1,"問題の状態を節点、操作を枝として木で表し、ゴールの状態を探す。","状態を木にして探す。"],
+["b4","trend","ロボットの行動計画で、「前提条件」「行動」「結果」の3つの組み合わせで記述する手法はどれか。",["Cyc","STRIPS","SHRDLU","MYCIN"],1,"STRIPSはプランニングの代表的な手法。SHRDLUは積み木の世界で英語の指示を理解したシステム。","前提・行動・結果で計画するSTRIPS。"],
+["b5","trend","ゲームの探索で、自分は評価値を最大に、相手は最小にすると仮定して手を選ぶ方法はどれか。",["αβ法","幅優先探索","Mini-Max法","モンテカルロ法"],2,"Mini-Max法は自分の番で最大、相手の番で最小の評価を選ぶ。αβ法はこれを効率化するため、不要な枝を刈る。","自分は最大、相手は最小を選ぶと考える。"],
+["b6","trend","Mini-Max法で、評価する必要のない枝を刈り込んで探索を効率化する手法はどれか。",["深さ優先探索","αβ法","モンテカルロ法","A*探索"],1,"αカット・βカットで、結果に影響しない枝の探索を省く。","いらない枝を刈るのがαβ法。"],
+["b7","trend","囲碁のように盤面の評価が難しいゲームで、ランダムにゲームを最後まで打つ（プレイアウト）ことを多数繰り返して手を評価する手法はどれか。",["STRIPS","モンテカルロ法","ルールベース","αβ法"],1,"評価関数を人が作る代わりに、ランダムな終局を何度も試して勝率で手の良さを推定する。","何度もランダムに打って勝率で決める。"],
+["b8","trend","1970年代に開発された、血液中の細菌を特定し抗生物質を提案するエキスパートシステムはどれか。",["DENDRAL","ELIZA","MYCIN","Watson"],2,"スタンフォード大学で開発されたMYCINは、500程度のルールで専門医に近い精度を示した。DENDRALは有機化合物の特定に使われた。","感染症診断のMYCIN。"],
+["b9","trend","エキスパートシステムの課題で、専門家の知識を聞き出してルール化するのが難しいことを何と呼ぶか。",["知識獲得のボトルネック","次元の呪い","フレーム問題","勾配消失問題"],0,"専門家の知識は暗黙的で言葉にしにくく、量も膨大で矛盾も起きやすい。これが第2次ブーム終息の一因となった。","知識を集めるのが大変、という壁。"],
+["b10","trend","概念を節点、概念間の関係を矢印で結んで知識を表す方法はどれか。",["ニューラルネットワーク","ベイジアンネットワーク","意味ネットワーク","探索木"],2,"意味ネットワークでは「is-a（〜は〜の一種）」や「part-of（〜は〜の一部）」の関係で知識をつなぐ。","言葉と関係を矢印でつないだ地図。"],
+["b11","trend","意味ネットワークで「犬は哺乳類である」のような上位・下位の関係を表すものはどれか。",["is-a関係","has-a関係","attribute-of関係","part-of関係"],0,"is-aは継承関係を表し、推移律が成り立つ。part-ofは部分と全体の関係。","「〜の一種」がis-a。"],
+["b12","trend","知識を体系的に記述するための「概念の仕様」で、用語の定義や関係を明示したものを何と呼ぶか。",["コーパス","シソーラス","エキスパートシステム","オントロジー"],3,"オントロジーは知識の共有と再利用のために概念と関係を明確に定義したもの。人間が丁寧に作るヘビーウェイト・オントロジーと、データから自動で作るライトウェイト・オントロジーがある。","概念の辞書と関係図。"],
+["b13","trend","人間の常識をすべて記述しようとした、1984年に始まったプロジェクトはどれか。",["第五世代コンピュータ","Watsonプロジェクト","ImageNet","Cycプロジェクト"],3,"ダグラス・レナートが始めたCycプロジェクトは、一般常識をコンピュータに入れようとしたが、膨大すぎて今も続いている。","常識を全部書こうとしたのがCyc。"],
+["b14","trend","2011年にアメリカのクイズ番組で人間のチャンピオンに勝ったIBMのシステムはどれか。",["AlphaGo","Watson","Deep Blue","Bonanza"],1,"Watsonはウィキペディアなどの知識から質問応答を行った。Deep Blueは1997年にチェスの世界王者に勝ったIBMのシステム。","クイズ王に勝ったのはWatson。"],
+["b15","trend","「ある作業をするとき、関係のあることだけを選び出すことが難しい」というAIの課題はどれか。",["シンボルグラウンディング問題","次元の呪い","フレーム問題","知識獲得のボトルネック"],2,"ジョン・マッカーシーらが提起した。現実の無数の事柄から、その課題に関係あるものだけを選ぶのが難しい。ダニエル・デネットのロボットの例が有名。","何が関係あるか選べない問題。"],
+["b16","trend","記号（言葉）とそれが指す実世界の意味を結びつけられないというAIの課題はどれか。",["AI効果","フレーム問題","シンボルグラウンディング問題","過学習"],2,"スティーブン・ハルナッドが提起した。「シマウマ＝縞のある馬」と知識で教えても、本物を見て結びつけることができない。","言葉と本物を結びつけられない問題。"],
+["b17","trend","1997年にチェスの世界チャンピオンに勝ったIBMのコンピュータはどれか。",["Ponanza","Watson","AlphaZero","Deep Blue"],3,"Deep Blueはガルリ・カスパロフに勝利した。力任せの探索と専門家が作った評価関数を使った。","チェスで勝ったのはDeep Blue。"],
+["b18","trend","2016年に囲碁のトップ棋士イ・セドルに勝利したDeepMindのプログラムはどれか。",["Deep Blue","Watson","AlphaGo","AlphaFold"],2,"AlphaGoはディープラーニング、強化学習、モンテカルロ木探索を組み合わせた。その後、人間の棋譜を使わないAlphaGo Zeroも登場した。","囲碁で勝ったのはAlphaGo。"],
+["b19","trend","統計的自然言語処理で、大量の対訳データから確率的に翻訳する手法はどれか。",["エキスパートシステム","形態素解析","統計的機械翻訳","ルールベース機械翻訳"],2,"文法ルールを人が書く代わりに、対訳コーパスから訳語の確率を学習する。現在はニューラル機械翻訳が主流。","大量の対訳から確率で訳す。"],
+["b20","trend","2000年代以降、ビッグデータの増加とともに広まった、データからルールやパターンを学ぶ手法はどれか。",["意味ネットワーク","機械学習","エキスパートシステム","STRIPS"],1,"インターネットの普及で大量のデータが手に入り、データから学ぶ機械学習が第3次ブームを支えた。","データから学ぶのが機械学習。"],
+["b21","trend","画像データセットImageNetを使って行われていた画像認識コンテストの略称はどれか。",["GLUE","COCO","ILSVRC","Kaggle"],2,"ImageNet Large Scale Visual Recognition Challengeの略。2012年のAlexNetの優勝以降、ディープラーニングのモデルが上位を占めた。","ImageNetの大会はILSVRC。"],
+["b22","trend","「人の手で特徴量を設計しなくても、データから特徴を自動的に学習できる」という性質を表す言葉はどれか。",["特徴表現学習","次元削減","知識表現","ルールベース"],0,"ディープラーニングは特徴表現学習を実現した点が画期的だった。従来の機械学習では特徴量の設計（特徴量エンジニアリング）を人間が行っていた。","特徴の見つけ方も学ぶ。"],
+["b23","trend","Googleが2012年に発表した、YouTubeの画像から人が教えなくても「猫」の概念を学習した研究は、何の可能性を示したか。",["教師なしでの特徴表現学習","ルールベースの限界","強化学習の有効性","エキスパートシステムの復活"],0,"大量の画像から自己符号化器系のネットワークで、ラベルなしに猫の顔に反応するニューロンが生まれた。","教えなくても猫を見つけた。"],
+["b24","trend","将棋の電王戦などで活躍し、機械学習を使った評価関数で強くなったコンピュータ将棋プログラムの例はどれか。",["MYCIN","Watson","Bonanza","Deep Blue"],2,"Bonanzaはプロの棋譜から評価関数のパラメータを機械学習で調整し、コンピュータ将棋を大きく進歩させた。後継のPonanzaは2017年に名人に勝利した。","将棋のBonanza。"],
+["b25","trend","人間の棋譜を使わずに自己対戦だけで学習し、囲碁・チェス・将棋で高い強さを示したDeepMindのプログラムはどれか。",["AlphaZero","Bonanza","Deep Blue","AlphaGo Fan"],0,"AlphaZeroは自己対戦の強化学習だけで、複数のゲームで既存の最強プログラムを上回った。","自分と対戦して強くなったAlphaZero。"],
+["m1","ml","正解ラベル付きのデータを使って、入力から出力を予測するモデルを学習する方法はどれか。",["教師あり学習","教師なし学習","強化学習","自己教師あり学習"],0,"教師あり学習は入力と正解の組から学ぶ。回帰と分類が代表的な課題。","答え付きで学ぶのが教師あり学習。"],
+["m2","ml","教師あり学習で、売上や気温のような連続した数値を予測する課題を何と呼ぶか。",["回帰","クラスタリング","分類","次元削減"],0,"連続値を予測するのが回帰、カテゴリを予測するのが分類。クラスタリングと次元削減は教師なし学習。","数値を当てるのが回帰。"],
+["m3","ml","正解ラベルのないデータから、データの構造やまとまりを見つける学習方法はどれか。",["転移学習","教師なし学習","教師あり学習","アンサンブル学習"],1,"クラスタリング、次元削減、異常検知などが代表例。","答えなしで特徴をつかむ。"],
+["m4","ml","エージェントが環境の中で行動し、得られる報酬の合計を最大にする行動を学ぶ方法はどれか。",["強化学習","教師あり学習","半教師あり学習","教師なし学習"],0,"正解は与えられず、行動の結果の報酬から学ぶ。ゲームやロボット制御で使われる。","ごほうびを最大にするよう試行錯誤する。"],
+["m5","ml","線形回帰で、損失関数に重みの二乗和を加えて過学習を抑える手法はどれか。",["ラッソ回帰","ロジスティック回帰","主成分回帰","リッジ回帰"],3,"L2正則化を加えたのがリッジ回帰、L1正則化を加えたのがラッソ回帰。","二乗のペナルティはリッジ。"],
+["m6","ml","L1正則化を使い、不要な特徴量の重みをちょうど0にして変数選択の効果がある回帰手法はどれか。",["線形回帰","リッジ回帰","サポートベクター回帰","ラッソ回帰"],3,"L1正則化は重みの絶対値の和をペナルティにし、一部の重みを0にする（スパースになる）。","いらない特徴を0にするのがラッソ。"],
+["m7","ml","名前に「回帰」とつくが、実際は2値分類に使われ、シグモイド関数で確率を出力する手法はどれか。",["リッジ回帰","線形回帰","ロジスティック回帰","k近傍法"],2,"線形の出力をシグモイド関数で0〜1の確率に変換する。多クラスの場合はソフトマックス関数を使う。","回帰という名の分類手法。"],
+["m8","ml","データを条件分岐の木で分けていき、結果が解釈しやすい手法はどれか。",["k-means法","主成分分析","決定木","サポートベクターマシン"],2,"決定木は「もし〜なら」の分岐で予測するので、判断の理由がわかりやすい。分岐の基準には情報利得（ジニ不純度やエントロピー）を使う。","条件の分岐で判断する木。"],
+["m9","ml","データと特徴量をランダムに選んだ多数の決定木を作り、多数決や平均で予測する手法はどれか。",["ランダムフォレスト","勾配ブースティング","サポートベクターマシン","k近傍法"],0,"ランダムフォレストはバギングの一種。木ごとに使うデータ（ブートストラップ）と特徴量をランダムにして、木の多様性を高める。","たくさんの木で多数決。"],
+["m10","ml","複数のモデルを並列に学習し、結果をまとめるアンサンブル手法はどれか。",["ブースティング","ドロップアウト","スタッキング","バギング"],3,"バギングは並列、ブースティングは前のモデルの誤りを次のモデルが補うよう直列に学習する。","並べて作って多数決がバギング。"],
+["m11","ml","前のモデルが間違えたデータを重視して、弱いモデルを順番に作っていくアンサンブル手法はどれか。",["ランダムフォレスト","ブースティング","バギング","交差検証"],1,"AdaBoost、勾配ブースティング（XGBoost、LightGBMなど）が代表例。精度は高いが、並列化しにくく過学習しやすい。","前の失敗を次が直すのがブースティング。"],
+["m12","ml","サポートベクターマシン（SVM）が分類の境界を決めるときに最大化するものはどれか。",["木の深さ","誤差","マージン","重みの数"],2,"境界と最も近いデータ（サポートベクター）との距離であるマージンを最大化する。","境界と点の間を一番広くとる。"],
+["m13","ml","SVMで、データを高次元に写して線形分離できるようにする計算上の工夫を何と呼ぶか。",["バッチ正規化","早期終了","カーネルトリック","ドロップアウト"],2,"カーネル関数を使うと、高次元での内積を直接計算せずに求められる。","高次元に写したことにして計算するワザ。"],
+["m14","ml","分類したいデータに最も近いk個の学習データの多数決でクラスを決める手法はどれか。",["k近傍法","主成分分析","ナイーブベイズ","k-means法"],0,"k近傍法（k-NN）は教師あり学習。名前が似ているk-means法は教師なしのクラスタリング。","近くのk個に聞いて多数決。"],
+["m15","ml","データをあらかじめ決めたk個のグループに分ける、教師なし学習の手法はどれか。",["ランダムフォレスト","k-means法","ロジスティック回帰","k近傍法"],1,"各グループの中心（重心）を計算し、データを最も近い中心のグループに割り当てる処理を繰り返す。","k個のグループに分けるのがk-means。"],
+["m16","ml","データの分散が最も大きくなる方向に新しい軸をとり、少ない次元で情報をまとめる手法はどれか。",["決定木","主成分分析（PCA）","k-means法","線形判別分析"],1,"主成分分析は次元削減の代表的な手法。相関のある多数の変数を、互いに無相関な少数の主成分にまとめる。","情報をなるべく残して次元を減らす。"],
+["m17","ml","ユーザーの購買履歴などをもとに、似たユーザーが好むものを推薦する手法はどれか。",["協調フィルタリング","コンテンツベースフィルタリング","ロジスティック回帰","主成分分析"],0,"協調フィルタリングは他のユーザーの行動を利用する。新しいユーザーや商品で履歴がないと推薦しにくいコールドスタート問題がある。","似た人が買ったものをすすめる。"],
+["m18","ml","文書の集まりから、その中に潜む話題（トピック）を見つける代表的な手法はどれか。",["k近傍法","線形回帰","サポートベクターマシン","潜在的ディリクレ配分法（LDA）"],3,"LDAはトピックモデルの代表例で、1つの文書が複数のトピックを持つと考える。","文書の話題を見つけるのがLDA。"],
+["m19","ml","強化学習で、目先の報酬とたくさん試して新しいことを知ることのバランスを取る問題を何と呼ぶか。",["探索と活用のジレンマ（バンディット問題）","過学習","フレーム問題","勾配消失問題"],0,"今わかっている良い行動（活用）と、未知の行動を試すこと（探索）のバランスが課題。ε-greedy法やUCB方策が代表的な対策。","知ってる良い手と新しい手の使い分け。"],
+["m20","ml","強化学習で、ある状態である行動をとったときの将来の報酬の期待値を表す関数はどれか。",["損失関数","カーネル関数","活性化関数","行動価値関数（Q関数）"],3,"Q学習はこの行動価値関数を学習する。状態だけの価値を表すのは状態価値関数。","その行動がどれだけ得かを表すQ値。"],
+["m21","ml","強化学習で、将来の報酬を現在の価値に換算するときに使う0〜1の値を何と呼ぶか。",["学習率","ドロップアウト率","正則化係数","割引率"],3,"割引率が小さいほど目先の報酬を重視する。","先の報酬を少し割り引く係数。"],
+["m22","ml","状態と行動を決めると次の状態の確率が現在の状態と行動だけで決まる、という強化学習の前提を何と呼ぶか。",["マルコフ性","定常性","独立同分布","線形性"],0,"強化学習はマルコフ決定過程（MDP）として定式化されることが多い。","次は今だけで決まる、という前提。"],
+["m23","ml","学習データには非常によく当てはまるが、未知のデータでは精度が低くなる状態を何と呼ぶか。",["正則化","汎化","未学習","過学習（過剰適合）"],3,"モデルが学習データのノイズまで覚えてしまった状態。正則化、データの追加、早期終了などで対策する。","丸暗記して応用がきかない状態。"],
+["m24","ml","手元のデータを訓練用とテスト用に一度だけ分けてモデルを評価する方法はどれか。",["グリッドサーチ","ブートストラップ法","ホールドアウト法","k分割交差検証"],2,"簡単だが、分け方によって評価がぶれる。k分割交差検証はデータをk個に分け、それぞれをテストにしてk回評価し平均する。","一回だけ分けて評価。"],
+["m25","ml","データをk個に分け、そのうち1つをテスト用、残りを訓練用にする評価をk回繰り返す方法はどれか。",["k近傍法","k-means法","ホールドアウト法","k分割交差検証"],3,"すべてのデータを一度はテストに使うので、データが少ないときでも安定した評価ができる。","k回入れ替えて評価する。"],
+["m26","ml","陽性と予測したもののうち、実際に陽性だった割合を表す指標はどれか。",["正解率（Accuracy）","適合率（Precision）","特異度","再現率（Recall）"],1,"適合率＝TP÷(TP＋FP)。実際の陽性のうち正しく陽性と予測できた割合は再現率＝TP÷(TP＋FN)。","「陽性」と言ったものの当たり率。"],
+["m27","ml","病気の見逃しを減らしたい検査で特に重視すべき指標はどれか。",["特異度","適合率（Precision）","再現率（Recall）","決定係数"],2,"見逃し（偽陰性）を減らしたいときは、実際の陽性をどれだけ拾えたかを表す再現率を重視する。","見逃さないことが大事なら再現率。"],
+["m28","ml","適合率と再現率の調和平均で表される指標はどれか。",["AUC","RMSE","決定係数","F値"],3,"F値は適合率と再現率のバランスを見る指標。片方だけ高くても値は高くならない。","適合率と再現率のバランス指標。"],
+["m29","ml","100件中99件が陰性のデータで、すべて陰性と予測するモデルの正解率は99%になる。この問題が示す、正解率だけで評価する危険性はどれか。",["不均衡データでは正解率が高くても役に立たないことがある","適合率が99%になる","正解率は常に正しい","再現率が99%になる"],0,"このモデルは陽性を1件も見つけられないので再現率は0%。不均衡データでは再現率、適合率、F値、AUCなども確認する。","少ない方を全部見逃しても正解率は高く見える。"],
+["m30","ml","ROC曲線の下の面積で、1に近いほど分類性能が良いことを表す指標はどれか。",["F値","MAE","R²","AUC"],3,"ROC曲線は、しきい値を変えながら偽陽性率を横軸、真陽性率を縦軸にとった曲線。ランダムな予測ではAUCは0.5になる。","ROC曲線の下の面積がAUC。"],
+["m31","ml","回帰モデルの評価指標で、誤差の二乗平均の平方根をとったものはどれか。",["F値","AUC","MAE","RMSE"],3,"RMSEは大きな誤差を強く罰する。誤差の絶対値の平均はMAE。","誤差を二乗して平均して平方根。"],
+["m32","ml","モデルの複雑さと当てはまりのよさのバランスを評価し、値が小さいほど良いとされる情報量規準はどれか。",["F値","AUC","赤池情報量規準（AIC）","正解率"],2,"AICはパラメータが多すぎるモデルにペナルティを与える。BICも同様の規準。","当てはまりと複雑さのバランスを見る。"],
+["m33","ml","「同じくらい説明できるなら、より単純なモデルを選ぶべきだ」という考え方を何と呼ぶか。",["ノーフリーランチ定理","醜いアヒルの子定理","バーニーおじさんのルール","オッカムの剃刀"],3,"オッカムの剃刀は、不要な仮定をそぎ落とすという考え方。","シンプルなほうを選ぶ。"],
+["m34","ml","「あらゆる問題で他より優れた万能のアルゴリズムは存在しない」という定理はどれか。",["ノーフリーランチ定理","醜いアヒルの子定理","中心極限定理","オッカムの剃刀"],0,"ある問題で良い手法も、別の問題では劣ることがある。問題に合わせて手法を選ぶ必要がある。","どんな問題にも最強な手法はない。"],
+["m35","ml","特徴量の数が増えると、必要なデータ量が爆発的に増えて学習が難しくなる現象を何と呼ぶか。",["勾配消失","フレーム問題","次元の呪い","過学習"],2,"次元が高くなると空間が広がりすぎてデータがまばらになる。次元削減や特徴量選択で対策する。","特徴が多すぎるとデータが足りなくなる。"],
+["m36","ml","学習の進め方を決めるために人間が事前に設定する値（学習率や木の深さなど）を何と呼ぶか。",["重み","ハイパーパラメータ","バイアス","特徴量"],1,"重みは学習で求めるが、ハイパーパラメータは学習前に決める。グリッドサーチやランダムサーチ、ベイズ最適化で探す。","学習の前に人が決める設定値。"],
+["m37","ml","ハイパーパラメータの候補をすべての組み合わせで試す探索方法はどれか。",["早期終了","ランダムサーチ","ベイズ最適化","グリッドサーチ"],3,"確実だが組み合わせが多いと計算が重い。ランダムサーチは組み合わせをランダムに選び、少ない試行で良い値を見つけやすい。","全部の組み合わせを試す。"],
+["m38","ml","時系列データを、過去の自分自身の値を使って予測するモデルはどれか。",["決定木","k-means法","主成分分析","自己回帰モデル（ARモデル）"],3,"ARモデルは過去の値の線形結合で次の値を予測する。複数の時系列を扱うものはベクトル自己回帰（VAR）モデル。","自分の過去の値から予測する。"],
+["m39","ml","学習データとテストデータの分布が異なることで予測精度が下がる、例えば時間とともに傾向が変わる現象を何と呼ぶか。",["データリーケージ","過学習","次元の呪い","データドリフト（概念ドリフト）"],3,"運用中は入力やその意味が変わることがあるため、モデルの再学習や監視が必要になる。","時間とともに世の中が変わり、モデルが古くなる。"],
+["m40","ml","本来は予測時に使えない情報（正解に直結する情報）が学習データに混ざり、評価だけが不当に良くなる問題はどれか。",["データリーケージ","データ拡張","正規化","アノテーション"],0,"例えば将来の情報やテストデータの情報が学習に混入すると、本番で精度が出ない。","カンニングできる情報が混ざっている。"],
+["m41","ml","少量のラベル付きデータと大量のラベルなしデータを組み合わせて学習する方法はどれか。",["教師なし学習","半教師あり学習","強化学習","アンサンブル学習"],1,"ラベル付けのコストが高いときに有効。","少しの答え付きと大量の答えなしで学ぶ。"],
+["d1","dl","1958年にローゼンブラットが提案した、入力層と出力層だけからなる最も単純なニューラルネットワークはどれか。",["単純パーセプトロン","オートエンコーダ","多層パーセプトロン","ボルツマンマシン"],0,"単純パーセプトロンは線形分離可能な問題しか解けない。ミンスキーらがXOR問題を解けないことを指摘し、研究が停滞した。","いちばん単純なニューラルネット。"],
+["d2","dl","単純パーセプトロンでは解けないことが指摘された代表的な問題はどれか。",["XOR（排他的論理和）","AND","OR","NOT"],0,"XORは直線1本で分けられない（線形分離不可能）。隠れ層を加えた多層パーセプトロンなら解ける。","XORは直線では分けられない。"],
+["d3","dl","多層パーセプトロンで、出力の誤差を出力層から入力層へ逆向きに伝えて重みを更新する方法はどれか。",["順伝播","誤差逆伝播法","k分割交差検証","勾配ブースティング"],1,"誤差逆伝播法（バックプロパゲーション）は連鎖律で各重みの勾配を効率よく計算する。1986年にラメルハートらが広めた。","誤差を後ろから前へ伝えて直す。"],
+["d4","dl","層を深くしたとき、誤差逆伝播で入力に近い層まで勾配が伝わらず学習が進まなくなる問題を何と呼ぶか。",["勾配消失問題","次元の呪い","過学習","フレーム問題"],0,"シグモイド関数の微分の最大値は0.25なので、何層もかけ合わせると勾配がほぼ0になる。ReLUの利用などで改善された。","奥まで勾配が届かなくなる問題。"],
+["d5","dl","入力が0以下なら0、0より大きければそのまま出力する活性化関数はどれか。",["ReLU","シグモイド関数","tanh関数","ソフトマックス関数"],0,"ReLUは正の領域の微分が常に1なので勾配消失が起きにくい。現在の隠れ層で最もよく使われる。","マイナスは0、プラスはそのまま。"],
+["d6","dl","出力を0〜1の範囲に変換し、2値分類の出力層で使われる活性化関数はどれか。",["Leaky ReLU","ReLU","シグモイド関数","恒等関数"],2,"シグモイド関数は確率として解釈できる値を出す。隠れ層で使うと勾配消失が起きやすい。","0〜1にする関数。"],
+["d7","dl","多クラス分類の出力層で使い、すべての出力の合計が1になるように変換する関数はどれか。",["ReLU","tanh関数","シグモイド関数","ソフトマックス関数"],3,"ソフトマックス関数で各クラスの確率を出し、交差エントロピー誤差で学習することが多い。","合計1の確率にする関数。"],
+["d8","dl","出力が-1〜1の範囲になり、微分の最大値が1でシグモイド関数より勾配消失が起きにくい活性化関数はどれか。",["ソフトマックス関数","ReLU","tanh関数","ステップ関数"],2,"tanh（双曲線正接）関数の微分の最大値は1でシグモイドの0.25より大きいが、層が深いとやはり勾配消失は起こる。","-1〜1になるtanh。"],
+["d9","dl","ReLUで入力が負のときに出力が0になる問題を改善するため、負の領域にわずかな傾きを持たせた関数はどれか。",["シグモイド関数","tanh関数","Leaky ReLU","恒等関数"],2,"Leaky ReLUは負の入力にも小さな傾きを持たせ、ニューロンが学習しなくなる（死ぬ）のを防ぐ。","マイナスでも少し傾きを残す。"],
+["d10","dl","分類問題でよく使われる損失関数はどれか。",["平均絶対誤差","ヒンジ損失のみ","平均二乗誤差","交差エントロピー誤差"],3,"分類では予測確率と正解の差を測る交差エントロピー誤差を使う。回帰では平均二乗誤差がよく使われる。","分類なら交差エントロピー。"],
+["d11","dl","損失関数の勾配と反対の方向に少しずつ重みを動かして、損失を小さくする方法はどれか。",["主成分分析","グリッドサーチ","勾配降下法","誤差逆伝播法"],2,"重み ← 重み − 学習率 × 勾配 で更新を繰り返す。勾配を求めるのが誤差逆伝播法、それを使って更新するのが勾配降下法。","坂を下るように損失を減らす。"],
+["d12","dl","勾配降下法で、1回の更新に使うデータをランダムに選んだ一部（ミニバッチ）にする方法はどれか。",["ミニバッチ勾配降下法","バッチ勾配降下法","ニュートン法","グリッドサーチ"],0,"全データで1回更新するのがバッチ学習、1件ずつがオンライン学習（確率的勾配降下法）。ミニバッチはその中間で、計算効率と安定性のバランスが良い。","データを小分けにして更新する。"],
+["d13","dl","学習データをすべて1回ずつ使って学習することを何と呼ぶか。",["1エポック","1ステップ","1バッチ","1イテレーション"],0,"1000件のデータをバッチサイズ100で学習すると、10イテレーションで1エポックになる。","全データを1周するのが1エポック。"],
+["d14","dl","勾配降下法で、重みを1回にどれだけ更新するかを決めるハイパーパラメータはどれか。",["ドロップアウト率","バッチサイズ","学習率","エポック数"],2,"大きすぎると発散し、小さすぎると学習が遅く局所最適解にはまりやすい。","一歩の大きさが学習率。"],
+["d15","dl","勾配降下法で、本当の最小値ではないが周りより損失が小さい点で止まってしまうことを何と呼ぶか。",["過学習","汎化","局所最適解に陥る","勾配爆発"],2,"損失関数の形が複雑なため、一番低い谷（大域最適解）でなく途中の谷で止まることがある。","途中のくぼみで止まってしまう。"],
+["d16","dl","ある方向から見ると極小、別の方向から見ると極大になっていて、勾配が0になり学習が停滞しやすい点を何と呼ぶか。",["大域最適解","変曲点","特異点","鞍点"],3,"鞍点（あんてん）は馬の鞍のような形の点。高次元では鞍点が多く、プラトー（停滞）の原因になる。","馬の鞍のような点。"],
+["d17","dl","前回の更新方向を引き継いで、坂を転がるボールのように勾配降下を加速させる手法はどれか。",["モメンタム","早期終了","バッチ正規化","ドロップアウト"],0,"慣性の考え方で振動を抑え、鞍点や平らな場所を抜けやすくする。","勢いをつけて進む。"],
+["d18","dl","モメンタムとRMSpropの考え方を組み合わせた、広く使われる最適化手法はどれか。",["Adam","ニュートン法","AdaGrad","SGD"],0,"Adamは勾配の平均（モメンタム）と勾配の二乗の平均（学習率の調整）の両方を使う。AdaGrad→RMSprop→Adamの順に改良された。","よく使われる最適化手法Adam。"],
+["d19","dl","学習中にランダムに一部のニューロンを無効にして、過学習を防ぐ手法はどれか。",["ドロップアウト","バッチ正規化","早期終了","データ拡張"],0,"毎回違うネットワークで学習することになり、アンサンブル学習に近い効果がある。推論時はすべてのニューロンを使う。","わざと一部を休ませて学ぶ。"],
+["d20","dl","検証データの誤差が増え始めたところで学習を止め、過学習を防ぐ手法はどれか。",["ドロップアウト","学習率減衰","早期終了（Early Stopping）","正則化"],2,"訓練誤差が減り続けても、検証誤差が上がり始めたら過学習のサイン。ヒントンはこれを「Beautiful FREE LUNCH」と呼んだ。","悪くなる前にやめる。"],
+["d21","dl","ミニバッチごとに各層の入力を平均0、分散1になるよう正規化して、学習を安定させる手法はどれか。",["バッチ正規化","重み減衰","ドロップアウト","レイヤー正規化"],0,"内部共変量シフトを抑え、学習を速く安定させる。バッチサイズが小さいときやRNNではレイヤー正規化がよく使われる。","層ごとの入力をそろえる。"],
+["d22","dl","重みの初期値で、シグモイド関数やtanh関数を使うときに適しているとされる方法はどれか。",["すべて0で初期化","Heの初期値","すべて1で初期化","Xavierの初期値"],3,"Xavier（Glorot）の初期値はシグモイドやtanh向き、Heの初期値はReLU向き。すべて同じ値にすると、どのニューロンも同じ学習をしてしまう。","シグモイド系ならXavier。"],
+["d23","dl","ReLUを活性化関数に使うときに適した重みの初期値はどれか。",["Heの初期値","Xavierの初期値","すべて0","一様に1"],0,"Heの初期値はReLUの特性に合わせて分散を調整している。","ReLUならHe。"],
+["d24","dl","誤差逆伝播で勾配が非常に大きくなり、学習が不安定になる問題に対し、勾配の大きさに上限を設ける手法はどれか。",["データ拡張","早期終了","勾配クリッピング","ドロップアウト"],2,"勾配爆発はRNNで起こりやすい。勾配のノルムがしきい値を超えたら縮める。","勾配が大きすぎたら切りつめる。"],
+["d25","dl","ディープラーニング以前に、層を1つずつ事前に学習させてから全体を調整し、深いネットワークの学習を可能にした手法はどれか。",["ドロップアウト","事前学習（オートエンコーダの積み重ね）","転移学習","バッチ正規化"],1,"ヒントンらは2006年、オートエンコーダや制限付きボルツマンマシンを積み重ねて層ごとに事前学習する方法を示した。現在はReLUや正規化の発達でほとんど使われない。","一層ずつ準備してから全体を学ぶ。"],
+["d26","dl","入力と同じものを出力するように学習し、中間層で入力の特徴を圧縮して表すネットワークはどれか。",["CNN","GAN","オートエンコーダ（自己符号化器）","RNN"],2,"エンコーダで次元を減らし、デコーダで元に戻す。次元削減や異常検知に使われる。","入力を圧縮して元に戻すネット。"],
+["d27","dl","ディープラーニングの計算でよく使われる、並列計算が得意な演算装置はどれか。",["RAM","CPU","HDD","GPU"],3,"GPUはもともと画像処理用で、大量の行列計算を並列にこなせる。GPUを画像処理以外に使うことをGPGPUという。Googleはディープラーニング専用のTPUを開発した。","並列計算が得意なGPU。"],
+["d28","dl","Googleが開発した、テンソル計算に特化したディープラーニング用のプロセッサはどれか。",["FPGA","DSP","GPU","TPU"],3,"TPU（Tensor Processing Unit）は行列演算に特化して高速かつ省電力。","Googleの専用チップTPU。"],
+["d29","dl","ディープラーニングのモデルで、学習に必要なデータ量の目安として知られる「パラメータ数の10倍のデータが必要」という経験則を何と呼ぶか。",["オッカムの剃刀","バーニーおじさんのルール","ノーフリーランチ定理","ムーアの法則"],1,"あくまで目安だが、パラメータが多いモデルほど多くのデータが必要になることを示している。","パラメータの10倍のデータが目安。"],
+["d30","dl","モデルの大きさ、データ量、計算量を増やすと性能が予測可能な形で上がっていく、という経験則を何と呼ぶか。",["バーニーおじさんのルール","ムーアの法則","次元の呪い","スケーリング則"],3,"2020年にOpenAIが言語モデルで示し、大規模言語モデル開発の根拠となった。","大きくすれば性能が上がる法則。"],
+["d31","dl","訓練データを増やすほど性能が上がるが、モデルが大きくなると一度性能が下がってからまた上がる現象を何と呼ぶか。",["二重降下（Double Descent）","過学習","鞍点","勾配消失"],0,"古典的な理論ではモデルが大きすぎると過学習するとされたが、さらに大きくすると再び汎化性能が上がる現象が観察されている。","一度悪くなってまた良くなる。"],
+["d32","dl","損失関数に重みの大きさのペナルティを加えて、重みが大きくなりすぎるのを防ぐ手法はどれか。",["早期終了","ドロップアウト","データ拡張","正則化（重み減衰）"],3,"L2正則化（重み減衰、Weight Decay）は重みの二乗和をペナルティに加える。","重みが大きくなりすぎないようにする。"],
+["d33","dl","人間の脳の神経細胞（ニューロン）の仕組みをまねて作られた計算モデルはどれか。",["ニューラルネットワーク","サポートベクターマシン","決定木","ベイジアンネットワーク"],0,"入力に重みをかけて合計し、活性化関数を通して出力する単位を多数つなげたもの。層を深くしたものがディープラーニング。","脳の神経をまねたモデル。"],
+["d34","dl","学習率を、最初は大きく、学習が進むにつれて小さくしていく工夫を何と呼ぶか。",["学習率の減衰（スケジューリング）","早期終了","勾配クリッピング","ドロップアウト"],0,"最初は大きく動いて素早く近づき、後半は小さく動いて細かく調整する。学習の始めだけ学習率を小さくするウォームアップと組み合わせることも多い。","後半ほど小さな歩幅で。"],
+["d35","dl","ニューラルネットワークの各ニューロンで、入力の重み付き和に加える定数の項を何と呼ぶか。",["バイアス","重み","勾配","活性化関数"],0,"出力＝活性化関数（Σ 重み×入力 ＋ バイアス）。バイアスは発火のしやすさを調整する。","足し合わせに加える定数。"],
+["t1","tech","画像の上をフィルタ（カーネル）をずらしながら掛け合わせて、特徴を取り出す処理はどれか。",["全結合","プーリング","正規化","畳み込み"],3,"畳み込み層はエッジや模様などの局所的な特徴を取り出す。同じフィルタを画像全体で使う（重み共有）ので、パラメータ数が少なくて済む。","フィルタをずらして特徴を探す。"],
+["t2","tech","畳み込みニューラルネットワーク（CNN）で、一定範囲の最大値や平均値をとって画像を縮小する処理はどれか。",["プーリング","畳み込み","パディング","ストライド"],0,"プーリングは位置のずれに強くなり（移動不変性）、計算量も減らせる。学習するパラメータはない。","領域の代表値をとって縮める。"],
+["t3","tech","畳み込みで、画像の周りを0などで埋めて出力サイズが小さくなりすぎないようにすることを何と呼ぶか。",["プーリング","ドロップアウト","ストライド","パディング"],3,"ゼロパディングがよく使われる。ストライドはフィルタをずらす幅。","周りをふちどりして縮まないようにする。"],
+["t4","tech","5×5の画像に3×3のフィルタを、パディングなし、ストライド1で畳み込んだときの出力サイズはどれか。",["2×2","3×3","5×5","4×4"],1,"出力サイズ＝(入力−フィルタ＋2×パディング)÷ストライド＋1＝(5−3＋0)÷1＋1＝3。","5−3＋1＝3。"],
+["t5","tech","1998年にヤン・ルカンが手書き数字の認識に使った、CNNの原型となったモデルはどれか。",["ResNet","LeNet","AlexNet","VGG"],1,"LeNetは畳み込み層とプーリング層を組み合わせた。もとになったのは福島邦彦のネオコグニトロン。","CNNの元祖LeNet。"],
+["t6","tech","福島邦彦が1979年頃に提案した、CNNのもとになったとされるモデルはどれか。",["パーセプトロン","ホップフィールドネットワーク","ネオコグニトロン","ボルツマンマシン"],2,"ネオコグニトロンは視覚野の単純型細胞（S細胞）と複雑型細胞（C細胞）をモデル化した。","日本生まれのCNNの原型。"],
+["t7","tech","層を飛び越えて入力を後ろの層に足し合わせる「スキップ結合」を導入し、150層を超える深いネットワークを学習できるようにしたモデルはどれか。",["ResNet","AlexNet","GoogLeNet","VGG"],0,"ResNet（2015年）は残差を学習する構造で勾配消失を防いだ。ILSVRC 2015で優勝した。","近道をつくって深くしたResNet。"],
+["t8","tech","異なるサイズのフィルタを並列に使うInceptionモジュールを持つモデルはどれか。",["ResNet","LeNet","VGG","GoogLeNet"],3,"GoogLeNetはILSVRC 2014で優勝した。同じ年に2位だったVGGは3×3の小さなフィルタを重ねる単純な構造。","いろんなサイズのフィルタを並べたGoogLeNet。"],
+["t9","tech","モデルの深さ・幅・入力解像度をバランスよく拡大する方法を提案したモデルはどれか。",["MobileNet","SENet","EfficientNet","DenseNet"],2,"EfficientNetは複合スケーリングで少ないパラメータでも高い精度を出した。","バランスよく大きくするEfficientNet。"],
+["t10","tech","スマートフォンなどで動かすため、畳み込みを空間方向とチャンネル方向に分けて計算量を減らしたモデルはどれか。",["VGG","AlexNet","MobileNet","ResNet"],2,"Depthwise Separable Convolutionで計算量とパラメータ数を大きく減らした。","スマホ向けの軽いMobileNet。"],
+["t11","tech","画像を小さなパッチに分けて単語のように扱い、Transformerで画像分類を行うモデルはどれか。",["YOLO","U-Net","Vision Transformer（ViT）","ResNet"],2,"ViTは2020年に発表され、大量のデータで学習するとCNNを上回る性能を示した。","画像をパッチに切ってTransformerに入れる。"],
+["t12","tech","時系列データや文章のように順番に意味があるデータを扱うため、前の時刻の隠れ層の状態を次の時刻に引き継ぐネットワークはどれか。",["RNN（再帰型ニューラルネットワーク）","オートエンコーダ","CNN","GAN"],0,"RNNは過去の情報を保持できるが、長い系列では勾配消失や勾配爆発が起こりやすい。時間方向に展開して誤差を伝える方法をBPTTという。","前の状態を引き継いで順番に処理する。"],
+["t13","tech","RNNの長期の依存関係を学習しにくい問題を、入力ゲート・出力ゲート・忘却ゲートとセルで解決したモデルはどれか。",["GRU","LSTM","CNN","Transformer"],1,"LSTMはセルに情報を保持し、ゲートで情報の出し入れを制御する。GRUはLSTMを簡略化したもので、リセットゲートと更新ゲートの2つを持つ。","ゲートで記憶を管理するLSTM。"],
+["t14","tech","LSTMを簡略化し、リセットゲートと更新ゲートの2つのゲートを持つモデルはどれか。",["RNN","Bidirectional RNN","GRU","Seq2Seq"],2,"GRUはLSTMより計算が軽く、同程度の性能を出すことが多い。","LSTMを軽くしたGRU。"],
+["t15","tech","過去から未来だけでなく、未来から過去の方向の情報も使うRNNはどれか。",["エコーステートネットワーク","双方向RNN（Bidirectional RNN）","Seq2Seq","GRU"],1,"文章全体が先に与えられる翻訳や品詞タグ付けなどで有効。リアルタイムの予測には使えない。","前からも後ろからも読む。"],
+["t16","tech","エンコーダで入力系列を読み込み、デコーダで別の系列を出力する、機械翻訳などで使われるモデルの形はどれか。",["GAN","CNN","オートエンコーダ","Seq2Seq（エンコーダ・デコーダ）"],3,"入力と出力の長さが違ってもよいので、翻訳、要約、対話などに使われる。","系列を読んで別の系列を書く。"],
+["t17","tech","RNNで、ある時刻の正解を次の時刻の入力として与えて学習を安定させる方法はどれか。",["教師強制（Teacher Forcing）","転移学習","ドロップアウト","蒸留"],0,"学習時は予測値でなく正解を入力に使う。推論時は正解がないため、学習時との違いが問題になることもある。","学習中は正解を次の入力に使う。"],
+["t18","tech","入力のどこに注目すべきかを重みとして計算し、必要な情報を取り出す仕組みはどれか。",["ドロップアウト","バッチ正規化","プーリング","Attention（注意機構）"],3,"Seq2Seqで長い文の翻訳精度を上げるために導入され、Transformerの中心的な仕組みになった。","どこに注目するかを学ぶ仕組み。"],
+["t19","tech","2017年の論文「Attention Is All You Need」で提案された、RNNを使わずAttentionだけで系列を処理するモデルはどれか。",["Seq2Seq","LSTM","ResNet","Transformer"],3,"Transformerは並列計算がしやすく、長い依存関係も扱える。BERTやGPTの土台になった。","Attentionだけで作られたTransformer。"],
+["t20","tech","Transformerで、同じ系列の中の単語同士の関係を計算するAttentionを何と呼ぶか。",["Seq2Seq","プーリング","Source-Target Attention","Self-Attention（自己注意機構）"],3,"各単語が、文中の他のすべての単語とどれだけ関係があるかを計算する。エンコーダの出力とデコーダの間で使うものはSource-Target Attention（Cross-Attention）。","文の中で単語同士が注目しあう。"],
+["t21","tech","Attentionの計算で使われる3つの要素の組み合わせはどれか。",["Weight、Bias、Gradient","Query、Key、Value","Input、Output、Hidden","Encoder、Decoder、Cell"],1,"QueryとKeyの類似度から重みを計算し、その重みでValueを足し合わせる。","クエリ・キー・バリュー。"],
+["t22","tech","Transformerで、Attentionを複数並列に計算して異なる観点の関係をとらえる仕組みはどれか。",["Single-Head Attention","Global Pooling","Residual Block","Multi-Head Attention"],3,"複数のヘッドがそれぞれ別の関係（文法、意味など）に注目できる。","いくつもの視点で同時に注目する。"],
+["t23","tech","Transformerは単語の順番の情報を持たないため、単語の位置を表す情報を入力に加える。これを何と呼ぶか。",["マスク","単語埋め込み","正規化","位置エンコーディング（Positional Encoding）"],3,"RNNと違い並列に処理するため、位置情報を別に加える必要がある。","単語の順番を数字で教える。"],
+["t24","tech","単語を、意味が近いほど近くなる数値のベクトルで表す方法を何と呼ぶか。",["Bag of Words","TF-IDF","One-hot表現","単語の分散表現（単語埋め込み）"],3,"word2vecが代表例。「王様−男性＋女性≒女王」のような意味の計算ができる。One-hot表現は単語同士の意味の近さを表せない。","意味が近い言葉を近いベクトルにする。"],
+["t25","tech","word2vecで、周りの単語から中心の単語を予測する方法はどれか。",["スキップグラム","fastText","CBOW","ELMo"],2,"CBOWは周辺の単語から中心の単語を、スキップグラムは中心の単語から周辺の単語を予測する。","周りから真ん中を当てるのがCBOW。"],
+["t26","tech","「単語の意味は、その周囲に現れる単語によって決まる」という考え方を何と呼ぶか。",["マルコフ性","オッカムの剃刀","シンボルグラウンディング","分布仮説"],3,"word2vecなどの分散表現はこの分布仮説にもとづいている。","意味は周りの言葉で決まる。"],
+["t27","tech","2つのネットワーク（生成器と識別器）を競わせて、本物そっくりのデータを生成するモデルはどれか。",["RNN","オートエンコーダ","VAE","GAN（敵対的生成ネットワーク）"],3,"イアン・グッドフェローが2014年に提案した。生成器は識別器をだまそうとし、識別器は本物と偽物を見分けようとする。","偽物を作る役と見破る役が競う。"],
+["t28","tech","GANで、CNNを使って画像を生成する代表的なモデルはどれか。",["Seq2Seq","VAE","LSTM","DCGAN"],3,"DCGAN（Deep Convolutional GAN）は生成器と識別器にCNNを使い、安定した画像生成を実現した。","CNNを使ったGANがDCGAN。"],
+["t29","tech","対になっていない2つの画像の集合（例：馬とシマウマ）の間で画像を変換するGANはどれか。",["CycleGAN","Pix2Pix","DCGAN","StyleGAN"],0,"CycleGANは変換して元に戻したときに元の画像と一致するよう学習する。Pix2Pixはペアになった画像で学習する。","ペアなしで変換できるCycleGAN。"],
+["t30","tech","オートエンコーダの中間層を確率分布（平均と分散）として表し、新しいデータを生成できるようにしたモデルはどれか。",["VAE（変分オートエンコーダ）","GAN","LSTM","ResNet"],0,"潜在空間を正規分布に近づけるので、潜在空間からサンプリングして新しいデータを作れる。","確率の形で圧縮して生成もできる。"],
+["t31","tech","画像に少しずつノイズを加える過程と、ノイズを取り除いて画像を復元する過程を学習する生成モデルはどれか。",["拡散モデル","オートエンコーダ","GAN","VAE"],0,"Stable DiffusionやDALL·E 2などの画像生成AIで使われる。GANより学習が安定しやすい。","ノイズを少しずつ消して画像を作る。"],
+["t32","tech","行動をとるエージェントの行動価値関数（Q関数）をディープラーニングで近似した強化学習の手法はどれか。",["REINFORCE","A3C","AlphaGo","DQN"],3,"DQN（Deep Q-Network）はDeepMindが2013〜2015年に発表し、Atariのゲームで人間並みのスコアを出した。経験再生とターゲットネットワークで学習を安定させた。","Q学習をディープラーニングで行うDQN。"],
+["t33","tech","DQNで使われる、過去の経験を保存しておいてランダムに取り出して学習する手法はどれか。",["ドロップアウト","早期終了","経験再生（Experience Replay）","データ拡張"],2,"連続した経験は相関が強いので、ランダムに取り出して相関を減らし、学習を安定させる。","過去の経験をシャッフルして学び直す。"],
+["t34","tech","強化学習で、方策（どの行動をとるか）を直接最適化する手法はどれか。",["方策勾配法","SARSA","DQN","Q学習"],0,"方策勾配法は行動が連続値のときにも使いやすい。方策と価値の両方を学ぶものはActor-Critic。","どう動くかを直接学ぶ。"],
+["t35","tech","画像の中の物体の位置を四角い枠（バウンディングボックス）で示し、何の物体かも識別するタスクはどれか。",["物体検出","姿勢推定","セマンティックセグメンテーション","画像分類"],0,"代表的なモデルにR-CNN系、YOLO、SSDがある。","どこに何があるかを四角で示す。"],
+["t36","tech","画像の画素1つ1つにクラスを割り当てるが、同じクラスの別々の物体は区別しないタスクはどれか。",["セマンティックセグメンテーション","インスタンスセグメンテーション","画像分類","物体検出"],0,"個々の物体まで区別するのはインスタンスセグメンテーション。両方を組み合わせたのがパノプティックセグメンテーション。","画素ごとに種類を塗り分ける。"],
+["t37","tech","領域の候補と分類を一度に行い、高速な物体検出を実現したモデルはどれか。",["U-Net","VGG","YOLO","R-CNN"],2,"YOLO（You Only Look Once）は画像を一度見るだけで検出する1段階型で、リアルタイム処理に向く。R-CNNは候補領域を出してから分類する2段階型。","一度見るだけで検出するYOLO。"],
+["t38","tech","医療画像のセグメンテーションで広く使われる、エンコーダとデコーダをスキップ結合でつないだU字型のモデルはどれか。",["GoogLeNet","YOLO","U-Net","ResNet"],2,"U-Netは少ないデータでも精度よくセグメンテーションできる。拡散モデルのノイズ除去にも使われている。","U字型のセグメンテーションモデル。"],
+["t39","tech","Faster R-CNNを拡張し、物体検出とインスタンスセグメンテーションを同時に行うモデルはどれか。",["Mask R-CNN","FCN","SSD","YOLO"],0,"Mask R-CNNは検出した物体ごとにマスク（画素単位の領域）を出力する。","検出と塗り分けを同時にするMask R-CNN。"],
+["t40","tech","人の関節の位置を推定して骨格のような形で表す、代表的なモデルはどれか。",["OpenPose","BERT","YOLO","U-Net"],0,"OpenPoseは複数の人の姿勢を同時に推定できる。スポーツ分析や見守りなどに使われる。","人の骨格を推定するOpenPose。"],
+["t41","tech","学習済みの大きなモデル（教師）の出力をまねるように小さなモデル（生徒）を学習させ、軽量化する手法はどれか。",["蒸留（知識蒸留）","転移学習","量子化","剪定（プルーニング）"],0,"蒸留で軽いモデルでも精度を保ちやすくなる。プルーニングは重要でない重みを削り、量子化は重みのビット数を減らす。","大きな先生の答えを小さな生徒がまねる。"],
+["t42","tech","モデルの重みを32ビットの浮動小数点数から8ビットの整数などに変換して、軽量化・高速化する手法はどれか。",["正規化","剪定","量子化","蒸留"],2,"メモリ使用量と計算量を減らせるので、スマホなどエッジデバイスでの推論に使われる。","数字を粗くして軽くする。"],
+["t43","tech","画像を回転・反転・切り抜きなどして学習データを水増しする手法はどれか。",["データ拡張","正規化","転移学習","蒸留"],0,"データが少ないときの過学習を防ぐ。Mixup、Cutout、CutMix、Random Erasingなども代表的な手法。","画像を加工して数を増やす。"],
+["t44","tech","ある課題で学習済みのモデルを、別の関連する課題に利用する手法はどれか。",["強化学習","アンサンブル学習","転移学習","オンライン学習"],2,"ImageNetで学習したモデルの特徴抽出部分を流用すると、少ないデータでも精度が出やすい。モデル全体を再学習して調整することはファインチューニングという。","学んだことを別の課題に生かす。"],
+["t45","tech","音声の波形を周波数ごとの強さの時間変化として表し、音声認識の入力によく使われるものはどれか。",["word2vec","バウンディングボックス","スペクトログラム（メル周波数ケプストラム係数など）","One-hot表現"],2,"音声は高速フーリエ変換で周波数に分解して特徴を取り出す。人の聴覚に合わせたメル尺度を使うMFCCが有名。","音を周波数の絵にする。"],
+["t46","tech","DeepMindが開発した、音声の波形を直接生成し、自然な合成音声を実現したモデルはどれか。",["BERT","word2vec","YOLO","WaveNet"],3,"WaveNetは膨張畳み込み（Dilated Convolution）を使い、音声合成の品質を大きく上げた。","声を自然に作るWaveNet。"],
+["p1","app","Googleが2018年に発表した、Transformerのエンコーダを使い、文の前後両方の文脈から単語を理解する言語モデルはどれか。",["word2vec","GPT","ELMo","BERT"],3,"BERTはMasked Language Model（隠した単語を当てる）とNext Sentence Prediction（次の文かを当てる）で事前学習する。","前後の文脈を使うBERT。"],
+["p2","app","BERTの事前学習で使われる、文中の一部の単語を隠してそれを予測させるタスクはどれか。",["画像キャプション生成","機械翻訳","Next Token Prediction","Masked Language Model"],3,"入力の約15%の単語を隠して当てさせる。もう一つのタスクはNext Sentence Prediction。","隠した単語を当てる穴埋め問題。"],
+["p3","app","OpenAIのGPTシリーズが事前学習で行っているタスクはどれか。",["隠した単語を前後から予測する","前の単語から次の単語を予測する","画像を分類する","文の順番を並べ替える"],1,"GPTはTransformerのデコーダを使った自己回帰型の言語モデルで、次の単語（トークン）を予測し続けて文章を生成する。","次の言葉を当て続けるのがGPT。"],
+["p4","app","大量のデータで事前学習され、さまざまな下流タスクに適応できる大規模なモデルを総称して何と呼ぶか。",["基盤モデル（Foundation Model）","エキスパートシステム","特化型モデル","弱いAI"],0,"スタンフォード大学の研究者が2021年に提唱した呼び方。GPTやBERT、CLIPなどが含まれる。","いろいろな用途の土台になる大きなモデル。"],
+["p5","app","大規模言語モデルに、いくつかの例を入力の中で示してから質問すると性能が上がる手法を何と呼ぶか。",["ファインチューニング","Few-shot学習（インコンテキスト学習）","蒸留","転移学習"],1,"モデルの重みは更新せず、プロンプトに例を入れるだけで課題に適応する。例を1つ与えるのがOne-shot、与えないのがZero-shot。","例を見せてから聞くと賢くなる。"],
+["p6","app","大規模言語モデルに「ステップごとに考えて」と促し、途中の推論過程を書かせて正答率を上げる手法はどれか。",["Zero-shotプロンプト","RAG","RLHF","Chain-of-Thought（思考の連鎖）プロンプト"],3,"推論の過程を順に書かせることで、計算や論理の問題の正答率が上がる。","考える手順を書かせる。"],
+["p7","app","大規模言語モデルが、事実ではないもっともらしい内容を生成してしまう現象を何と呼ぶか。",["破滅的忘却","ハルシネーション（幻覚）","勾配消失","過学習"],1,"もっともらしい文章を生成するよう学習しているため、事実と異なる内容を自信を持って出力することがある。","もっともらしいウソをつくこと。"],
+["p8","app","外部のデータベースや文書から関連情報を検索し、それを入力に加えて大規模言語モデルに回答させる手法はどれか。",["RLHF","RAG（検索拡張生成）","蒸留","ファインチューニング"],1,"RAG（Retrieval-Augmented Generation）は、最新の情報や社内文書を使えるようにし、ハルシネーションを減らす効果がある。","調べてから答えさせる仕組み。"],
+["p9","app","人間が回答の良し悪しを評価したデータを使い、強化学習で言語モデルを人間の好みに合わせる手法はどれか。",["RAG","知識蒸留","RLHF（人間のフィードバックによる強化学習）","Masked Language Model"],2,"ChatGPTなどで使われた。人の評価から報酬モデルを作り、それを最大化するようモデルを調整する。","人の評価を使って好ましい答え方を学ぶ。"],
+["p10","app","事前学習済みの大規模言語モデルを、指示と望ましい回答の組で追加学習し、指示に従いやすくする手法はどれか。",["インストラクションチューニング","事前学習","データ拡張","剪定"],0,"指示に従うよう調整することで、Zero-shotでも多様なタスクをこなしやすくなる。","指示に従う練習をさせる。"],
+["p11","app","大規模モデルの重みはそのままに、追加の小さな行列だけを学習して効率よくファインチューニングする手法はどれか。",["Dropout","LoRA","RLHF","RAG"],1,"LoRA（Low-Rank Adaptation）は低ランク行列を追加して学習するため、計算資源を大きく減らせる。","少しの追加部分だけ学習する。"],
+["p12","app","文章を機械が扱う単位（単語やその一部）に分割する処理を何と呼ぶか。",["トークン化（トークナイズ）","ベクトル化","正規化","ステミング"],0,"大規模言語モデルでは、単語より細かいサブワード単位（BPEなど）に分けることが多い。","文章を小さな単位に切る。"],
+["p13","app","日本語の文章を単語に分割し、品詞を判定する処理はどれか。",["照応解析","意味解析","構文解析","形態素解析"],3,"MeCabなどのツールが有名。日本語は単語の間にスペースがないため、まず形態素解析が必要になる。","日本語を単語と品詞に分ける。"],
+["p14","app","文章中のある単語がどれだけ重要かを、出現頻度と、それがどれだけ多くの文書に出てくるかで評価する指標はどれか。",["perplexity","BLEU","F値","TF-IDF"],3,"TF（その文書での出現頻度）が高く、IDF（他の文書での珍しさ）が高い単語ほど重要とする。","よく出て、しかも珍しい言葉が重要。"],
+["p15","app","機械翻訳の品質を、人の翻訳とのn-gramの一致度で評価する指標はどれか。",["AUC","BLEU","TF-IDF","IoU"],1,"BLEUは0〜1（または0〜100）で、高いほど人の訳に近い。","翻訳の良さを測るBLEU。"],
+["p16","app","文章をポジティブ・ネガティブなどに分類する自然言語処理のタスクはどれか。",["形態素解析","感情分析（評判分析）","固有表現抽出","機械翻訳"],1,"商品レビューやSNSの投稿から、評判や感情を判定する。","文章の気持ちを判定する。"],
+["p17","app","文章から人名・地名・組織名などを取り出すタスクはどれか。",["形態素解析","文書要約","固有表現抽出","感情分析"],2,"固有表現抽出（NER: Named Entity Recognition）は情報抽出の基本的なタスク。","名前などを見つけ出す。"],
+["p18","app","OpenAIが2021年に発表した、画像とテキストの組を大量に学習し、画像と言葉を同じ空間で比べられるようにしたモデルはどれか。",["BERT","CLIP","YOLO","WaveNet"],1,"CLIPは対照学習で画像とテキストの対応を学ぶ。Zero-shotの画像分類や、画像生成AIの文字の理解に使われる。","画像と言葉を結びつけるCLIP。"],
+["p19","app","テキスト、画像、音声など複数の種類のデータをまとめて扱うAIを何と呼ぶか。",["シングルタスクAI","エキスパートシステム","ルールベースAI","マルチモーダルAI"],3,"画像の内容を説明する、画像について質問に答える、テキストから画像を作る、などができる。","いろいろな種類のデータを一緒に扱う。"],
+["p20","app","画像を入力として、その内容を説明する文章を生成するタスクはどれか。",["画像キャプション生成","超解像","物体検出","画像分類"],0,"CNNやViTで画像の特徴をとらえ、言語モデルで文章を生成する。","画像の説明文を作る。"],
+["p21","app","画像に関する質問に、画像の内容を理解して答えるタスクはどれか。",["セグメンテーション","VQA（Visual Question Answering）","姿勢推定","OCR"],1,"画像とテキストの両方を理解する必要があるマルチモーダルなタスク。","画像を見て質問に答える。"],
+["p22","app","テキストの指示から画像を生成するAIの例として適切なものはどれか。",["YOLO","Stable Diffusion","ResNet","BERT"],1,"Stable DiffusionやDALL·E、Midjourneyなどが代表例。多くは拡散モデルを使う。","文字から絵を作るAI。"],
+["p23","app","拡散モデルで、画像そのものでなく圧縮した潜在空間で拡散と復元を行い、計算を軽くしたモデルはどれか。",["GAN","CycleGAN","VAEのみ","潜在拡散モデル（Latent Diffusion Model）"],3,"Stable Diffusionはこの方式で、一般のGPUでも画像生成できるようにした。","圧縮した世界で拡散するので軽い。"],
+["p24","app","低解像度の画像から高解像度の画像を推定して生成する技術はどれか。",["画像分類","データ拡張","セグメンテーション","超解像"],3,"SRGANなどのGANやディープラーニングを使った手法で、細部まで自然に復元できるようになった。","ぼやけた画像をくっきりさせる。"],
+["p25","app","画像や手書きの文字を読み取ってテキストデータに変換する技術はどれか。",["ASR","TTS","OCR（光学文字認識）","NER"],2,"ディープラーニングで手書き文字の認識精度も大きく上がった。","画像の文字を読み取る。"],
+["p26","app","音声をテキストに変換する技術を何と呼ぶか。",["音声認識","感情認識","話者認識","音声合成"],0,"テキストを音声にするのは音声合成（TTS）。OpenAIのWhisperは多言語の音声認識モデル。","声を文字にする。"],
+["p27","app","音声認識で、入力の音声と出力の文字の長さが違っても対応づけて学習できるようにする手法はどれか。",["IoU","CTC（Connectionist Temporal Classification）","BLEU","TF-IDF"],1,"CTCは空白記号を使って、どの時刻がどの文字に対応するかを明示しなくても学習できるようにする。","音と文字の長さのずれを吸収する。"],
+["p28","app","物体検出で、予測した枠と正解の枠の重なり具合を表す指標はどれか。",["BLEU","RMSE","IoU","F値"],2,"IoU（Intersection over Union）は重なった面積÷全体の面積。1に近いほど正確。","枠の重なり具合。"],
+["p29","app","ロボットが、カメラなどのセンサー入力から直接モーターの動かし方までを一つのモデルで学習するアプローチを何と呼ぶか。",["一気通貫学習（End-to-End学習）","モジュール分割","ルールベース制御","STRIPS"],0,"従来は認識、計画、制御を別々に設計していたが、ディープラーニングでまとめて学習できるようになった。","入力から出力まで一気に学ぶ。"],
+["p30","app","シミュレーションの中で学習したモデルを現実世界で使うとき、両者の違いが問題になることを何と呼ぶか。",["フレーム問題","次元の呪い","データドリフト","Sim2Realのギャップ（リアリティギャップ）"],3,"シミュレーションの条件（光、摩擦など）をランダムに変えるドメインランダマイゼーションで対策する。","シミュレーションと現実の違い。"],
+["p31","app","人がお手本を見せ、ロボットがそれをまねて動作を学ぶ方法はどれか。",["模倣学習","次元削減","強化学習のみ","教師なし学習"],0,"報酬の設計が難しい作業でも、人の動きのデータから学習できる。","お手本をまねて学ぶ。"],
+["p32","app","強化学習のActor-Critic法の説明として正しいものはどれか。",["両方とも価値を学ぶ","Actorが価値、Criticが方策を担う","Actorが方策（行動選択）、Criticが価値の評価を担う","両方とも方策を学ぶ"],2,"Actor-Criticでは、Actorが行動を選び、Criticがその行動を評価する。A3CやPPOなどの手法の基礎になっている。","Actorが動いて、Criticが採点する。"],
+["p33","app","複数の端末でデータを集めずに各端末でモデルを学習し、更新内容だけを集めて全体のモデルを作る手法はどれか。",["連合学習（Federated Learning）","強化学習","アンサンブル学習","転移学習"],0,"データを外に出さずに学習できるため、プライバシーの保護に役立つ。スマホのキーボード入力予測などで使われる。","データを集めずにみんなで学ぶ。"],
+["p34","app","学習済みのモデルに新しい課題を学習させると、以前の課題の性能が大きく下がる現象を何と呼ぶか。",["過学習","破滅的忘却","勾配消失","ハルシネーション"],1,"ニューラルネットワークは新しい学習で重みが上書きされるため、古い知識を忘れやすい。継続学習の重要な課題。","新しいことを覚えると前のことを忘れる。"],
+["p35","app","ラベルのないデータから、データ自身の一部を隠して当てるなどの疑似的な課題を作って学習する方法はどれか。",["模倣学習","自己教師あり学習","教師あり学習","強化学習"],1,"BERTの穴埋めやGPTの次単語予測、画像の対照学習（SimCLRなど）は自己教師あり学習の例。","自分で問題を作って学ぶ。"],
+["p36","app","画像の異なる加工（拡大、色変更など）を同じ画像のものとして近づけ、別の画像とは遠ざけるように学ぶ手法はどれか。",["強化学習","模倣学習","教師強制","対照学習（Contrastive Learning）"],3,"SimCLRやMoCoなどが代表例。ラベルなしで良い特徴表現を学べる。","同じものは近く、違うものは遠くに。"],
+["p37","app","DeepMindが開発し、タンパク質のアミノ酸配列から立体構造を高精度で予測したAIはどれか。",["WaveNet","AlphaFold","AlphaGo","AlphaZero"],1,"AlphaFold2は2020年に構造予測コンテストCASPで圧倒的な成績を収め、開発者は2024年のノーベル化学賞を受賞した。","タンパク質の形を当てるAlphaFold。"],
+["p38","app","異常のデータが少ないとき、正常データだけでモデルを学習し、正常との差が大きいものを異常と判定する手法の例はどれか。",["オートエンコーダの復元誤差を使う異常検知","画像分類","機械翻訳","姿勢推定"],0,"正常データだけで学習したオートエンコーダは、異常なデータをうまく復元できないので、復元誤差が大きくなる。","正常しか知らないので異常は再現できない。"],
+["p39","app","大規模言語モデルに、外部のツールやAPIを呼び出させたり、計画を立てて複数の手順を自律的に実行させたりする仕組みを何と呼ぶか。",["AIエージェント","ルールベースAI","オートエンコーダ","エキスパートシステム"],0,"AIエージェントは目標に向けて考え、ツールを使い、結果を見て次の行動を決める。","自分で考えて道具を使うAI。"],
+["p40","app","大規模言語モデルへの入力（プロンプト）を工夫して、望ましい出力を引き出す技術を何と呼ぶか。",["ハイパーパラメータ調整","特徴量エンジニアリング","プロンプトエンジニアリング","データ拡張"],2,"役割の指定、例の提示、出力形式の指定、手順を考えさせるなどの工夫がある。","聞き方を工夫して良い答えを引き出す。"],
+["s1","soc","AIプロジェクトで、本格的な開発の前に、少ない費用で実現可能性や効果を検証する段階を何と呼ぶか。",["SLA","KPI","PoC（概念実証）","MVP"],2,"PoC（Proof of Concept）で技術的に実現できるか、効果が出るかを確かめてから本格的な開発に進む。PoCばかり繰り返して実用化に進まない状態は「PoC疲れ」と呼ばれる。","小さく試して確かめる段階。"],
+["s2","soc","AIシステムの開発で、要件をあらかじめすべて決めずに、試作と評価を繰り返して進める方法として適切なものはどれか。",["ルールベース開発","一括請負のみ","アジャイル型（探索的な段階型開発）","ウォーターフォール型のみ"],2,"AIはデータを使ってみないと性能がわからないため、段階を分けて検証しながら進める方法が向いている。経済産業省の契約ガイドラインも探索的段階型の開発を提唱している。","少しずつ試しながら作る。"],
+["s3","soc","機械学習モデルの開発から運用までを継続的・効率的に回すための考え方や仕組みを何と呼ぶか。",["BPR","MLOps","RPA","DevOps"],1,"モデルの学習、デプロイ、監視、再学習を自動化し、品質を保つ。DevOpsの考え方を機械学習に応用したもの。","機械学習の開発と運用をつなぐ仕組み。"],
+["s4","soc","クラウドではなく、データが発生する端末の近くで処理を行うことを何と呼ぶか。",["クラウドコンピューティング","グリッドコンピューティング","量子コンピューティング","エッジコンピューティング"],3,"通信の遅延を減らし、プライバシーの保護や通信量の削減にもつながる。自動運転や工場の検査などで使われる。","現場の近くで計算する。"],
+["s5","soc","教師あり学習のデータに、正解ラベルをつける作業を何と呼ぶか。",["クレンジング","スクレイピング","正規化","アノテーション"],3,"アノテーションの品質がモデルの精度を大きく左右する。作業者による判断のぶれを減らすため、基準を明確にしておくことが大切。","データに正解の印をつける。"],
+["s6","soc","データの欠損値や誤り、重複などを取り除いて、分析に使える状態に整える作業を何と呼ぶか。",["データクレンジング","データ拡張","蒸留","アノテーション"],0,"データの品質が悪いとモデルの性能も下がる（Garbage In, Garbage Out）。","データのお掃除。"],
+["s7","soc","データ分析プロジェクトの進め方を、ビジネスの理解→データの理解→データの準備→モデリング→評価→展開の6段階で示した標準的なプロセスはどれか。",["MLOps","ウォーターフォール","CRISP-DM","PDCA"],2,"CRISP-DMは業界を問わず使えるデータマイニングのプロセスモデル。段階を行き来しながら進める。","データ分析の6段階の進め方。"],
+["s8","soc","AIシステムを運用し始めたあとに行うべきこととして最も適切なものはどれか。",["一度作ったモデルは変えない","精度の変化を監視し、必要に応じて再学習する","学習データを削除する","評価をやめる"],1,"環境の変化でデータの傾向が変わると精度が落ちる（ドリフト）ため、継続的な監視と更新が必要。","運用後も見守って直していく。"],
+["s9","soc","オープンデータやデータセットを使ってモデルを学習するときに、まず確認すべきこととして最も適切なものはどれか。",["利用規約やライセンスで商用利用などが許されているか","データの色","ファイルの大きさだけ","作成者の年齢"],0,"データセットごとに利用条件が異なり、研究目的のみなどの制限がある場合もある。","使ってよい条件をまず確かめる。"],
+["s10","soc","AIを導入するとき、何のためにAIを使うかを明確にせず、AIを使うこと自体が目的になってしまう状態の問題点はどれか。",["精度が必ず100%になる","ビジネス上の課題が解決されず、投資に見合う効果が出ない","開発費がゼロになる","データが不要になる"],1,"AIは手段であり、解決したい課題と効果の測り方（KPI）を先に決めることが大切。","AIを使うことが目的になってはいけない。"],
+["s11","soc","AIの判断の根拠を人間にわかるように示す技術を何と呼ぶか。",["強いAI","汎用AI","エキスパートシステム","説明可能AI（XAI）"],3,"ディープラーニングはブラックボックスになりやすいため、医療や金融などで判断の根拠を示すことが求められる。","AIの判断理由を説明する技術。"],
+["s12","soc","画像認識のCNNが、画像のどの部分に注目して判断したかを、ヒートマップで可視化する手法はどれか。",["Grad-CAM","SHAP","PCA","LIME"],0,"Grad-CAMは勾配を使って注目領域を示す。LIMEやSHAPはモデルの種類を問わず、どの特徴量が予測に効いたかを説明する手法。","画像のどこを見たかを色で示す。"],
+["s13","soc","協力ゲーム理論の考え方を使い、各特徴量が予測にどれだけ貢献したかを計算する説明手法はどれか。",["SHAP","LIME","Grad-CAM","CAM"],0,"SHAPはシャープレイ値にもとづいて各特徴量の貢献度を公平に分配する。","ゲーム理論で特徴の貢献度を出す。"],
+["s14","soc","個々の予測の周りで、単純な解釈しやすいモデルで近似して説明する手法はどれか。",["Grad-CAM","LIME","PCA","SHAP"],1,"LIMEは予測したいデータの近くでデータを少しずつ変え、その結果を線形モデルなどで近似して説明する。","その周りだけ単純なモデルで説明する。"],
+["s15","soc","AIの開発をベンダーに委託するとき、発注者がしておくべきこととして最も適切なものはどれか。",["すべてベンダーに任せて何も決めない","精度100%を保証させる","データは一切渡さない","目的、データの提供範囲、成果物の権利の扱いを事前に取り決める"],3,"学習済みモデルや学習用データセットの権利、利用範囲、責任の範囲を契約で明確にしておく。","何を作り、権利をどうするか先に決める。"],
+["s16","soc","IoT、ビッグデータ、AIなどの技術で、仮想空間と現実空間を高度に融合させた人間中心の社会として日本政府が掲げる構想はどれか。",["Society 5.0","e-Japan","インダストリー4.0","デジタル田園都市"],0,"Society 5.0は狩猟社会、農耕社会、工業社会、情報社会に続く新しい社会として、第5期科学技術基本計画で提唱された。","日本が目指す、AIで人を中心にした社会。"],
+["s17","soc","ドイツが提唱した、IoTやAIで製造業を高度化する国家戦略はどれか。",["Made in China 2025","インダストリー4.0","Society 5.0","インダストリアル・インターネット"],1,"工場の機械をネットワークでつなぎ、生産を最適化する「スマート工場」を目指す。","ドイツの製造業の戦略。"],
+["s18","soc","現実の機器や工場などのデータを使い、仮想空間上にそっくりな再現モデルを作って分析やシミュレーションを行う技術はどれか。",["メタバース","RPA","ブロックチェーン","デジタルツイン"],3,"現実の状態をリアルタイムに反映させ、故障の予測や最適化に使う。","現実のそっくりさんを仮想空間に作る。"],
+["s19","soc","AIの学習・推論に使うデータを、外部に出さずに暗号化したまま計算する技術はどれか。",["スクレイピング","蒸留","秘密計算（準同型暗号など）","データ拡張"],2,"暗号化したまま計算できるため、プライバシーを守りながら複数の組織のデータを活用できる。","暗号を解かずに計算する。"],
+["s20","soc","データに統計的なノイズを加えて、個人を特定されないようにしながら集計結果を利用できるようにする技術はどれか。",["データ拡張","差分プライバシー","量子化","k-匿名化のみ"],1,"差分プライバシーは、ある個人のデータがあってもなくても結果がほとんど変わらないことを数学的に保証する。","ノイズを混ぜて個人を守る。"],
+["n1","math","データを小さい順に並べたとき、ちょうど真ん中にくる値を何と呼ぶか。",["分散","最頻値","中央値","平均値"],2,"中央値は外れ値の影響を受けにくい。最も多く出てくる値は最頻値。","真ん中の値が中央値。"],
+["n2","math","データのばらつきを表す、平均との差の二乗の平均を何と呼ぶか。",["共分散","相関係数","分散","標準偏差"],2,"分散の平方根が標準偏差で、元のデータと同じ単位になる。","ばらつきを二乗で測ったもの。"],
+["n3","math","2つの変数の直線的な関係の強さを、-1から1の値で表す指標はどれか。",["相関係数","決定係数","分散","標準偏差"],0,"1に近いと正の相関、-1に近いと負の相関、0に近いと直線的な関係がない。相関があっても因果関係があるとは限らない。","-1〜1で関係の強さを表す。"],
+["n4","math","アイスクリームの売上と水難事故の件数に正の相関があるが、どちらも気温が原因である。このような見かけの相関を何と呼ぶか。",["擬似相関","自己相関","因果関係","逆相関"],0,"第3の変数（交絡因子）が両方に影響していると、直接の関係がなくても相関が出る。","本当は別の原因で一緒に動いているだけ。"],
+["n5","math","平均0、標準偏差1の正規分布を何と呼ぶか。",["ポアソン分布","一様分布","標準正規分布","二項分布"],2,"データから平均を引き、標準偏差で割る（標準化）と、平均0・標準偏差1になる。","平均0、ばらつき1の正規分布。"],
+["n6","math","コインを10回投げて表が出る回数のように、成功か失敗かの試行をn回繰り返したときの成功回数が従う分布はどれか。",["一様分布","ポアソン分布","正規分布","二項分布"],3,"成功確率p、試行回数nの二項分布になる。1回だけの試行はベルヌーイ分布。","成功回数を数える分布。"],
+["n7","math","一定時間に平均λ回起こるまれな出来事（1時間に来る客の数など）の回数が従う分布はどれか。",["ポアソン分布","指数分布","二項分布","正規分布"],0,"ポアソン分布の平均と分散はどちらもλになる。","たまに起きることの回数の分布。"],
+["n8","math","元の分布の形に関係なく、標本の大きさを大きくすると標本平均の分布が正規分布に近づく、という定理はどれか。",["中心極限定理","ノーフリーランチ定理","大数の法則","ベイズの定理"],0,"大数の法則は、標本を増やすと標本平均が母平均に近づくことを示す。","たくさん集めると平均は正規分布になる。"],
+["n9","math","事前確率と観測データから、事後確率を求める定理はどれか。",["ピタゴラスの定理","中心極限定理","ベイズの定理","大数の法則"],2,"P(A|B)＝P(B|A)P(A)÷P(B)。新しい情報を得て確率を更新する考え方で、ナイーブベイズ分類器などに使われる。","新しい情報で確率を更新する。"],
+["n10","math","観測されたデータが最も得られやすくなるようにパラメータを決める推定方法はどれか。",["グリッドサーチ","最小二乗法","モーメント法","最尤推定法"],3,"尤度（パラメータのもとでデータが得られる確率）を最大にする。","データが一番起こりやすくなる値を選ぶ。"],
+["n11","math","回帰分析で、予測値と実測値の差の二乗の合計を最小にするように係数を決める方法はどれか。",["最小二乗法","k-means法","勾配ブースティング","最尤推定法"],0,"線形回帰の係数を求める基本的な方法。誤差が正規分布に従うと仮定すると、最尤推定と同じ結果になる。","誤差の二乗の合計を最小にする。"],
+["n12","math","仮説検定で、帰無仮説が正しいのに誤って棄却してしまう誤りを何と呼ぶか。",["標本誤差","第一種の過誤","測定誤差","第二種の過誤"],1,"第一種の過誤（偽陽性）の確率は有意水準α。帰無仮説が誤りなのに棄却しない誤りは第二種の過誤（偽陰性）。","本当は正しいのに否定してしまう誤り。"],
+["n13","math","仮説検定で、帰無仮説が正しいとしたときに、観測されたデータ以上に極端な結果が得られる確率を何と呼ぶか。",["検出力","信頼区間","有意水準","p値"],3,"p値が有意水準（例えば5%）より小さければ、帰無仮説を棄却する。","偶然でこうなる確率。"],
+["n14","math","確率分布の「情報の不確かさ」を表す量で、決定木の分割基準や交差エントロピー誤差の元になっているものはどれか。",["エントロピー","分散","相関係数","尤度"],0,"すべての結果が同じ確率のときにエントロピーは最大になる。","どれくらい予想しにくいかの量。"],
+["n15","math","2つの確率分布の違いを測る指標で、VAEの学習などで使われるものはどれか。",["KLダイバージェンス","相関係数","ユークリッド距離","決定係数"],0,"KLダイバージェンス（カルバック・ライブラー情報量）は0以上で、2つの分布が同じとき0になる。対称ではない。","2つの分布がどれだけ違うか。"],
+["n16","math","2つのベクトルのなす角度にもとづいて、向きの似ている度合いを-1〜1で表す指標はどれか。",["ユークリッド距離","相関係数","マンハッタン距離","コサイン類似度"],3,"文章や単語のベクトルの類似度によく使われる。ベクトルの長さの影響を受けない。","向きがどれだけ似ているか。"],
+["n17","math","座標の各軸の差の絶対値を合計して求める距離はどれか。",["マンハッタン距離","ユークリッド距離","マハラノビス距離","コサイン距離"],0,"碁盤の目のような街を移動するときの距離にたとえられる。直線距離はユークリッド距離。","縦と横の移動距離の合計。"],
+["n18","math","データのばらつきや変数間の相関を考慮した距離で、異常検知などに使われるものはどれか。",["ユークリッド距離","マハラノビス距離","マンハッタン距離","ハミング距離"],1,"分布の広がりを考えるので、ばらつきの大きい方向の差は小さく評価される。","ばらつきを考えた距離。"],
+["n19","math","多変数の関数で、1つの変数だけを変化させ、他の変数を定数とみなして微分することを何と呼ぶか。",["偏微分","行列式","全微分","積分"],0,"ニューラルネットワークの勾配は、損失関数を各重みで偏微分したもの。","1つの変数だけで微分する。"],
+["n20","math","合成関数の微分を、それぞれの関数の微分のかけ算で求める法則で、誤差逆伝播法の基礎となっているものはどれか。",["連鎖律","大数の法則","中心極限定理","ベイズの定理"],0,"y＝f(g(x))のとき、dy/dx＝f′(g(x))×g′(x)。層を重ねたネットワークの勾配を後ろから順に計算できる。","合成関数の微分はかけ算でつなぐ。"],
+["n21","math","データの最大値を1、最小値を0にそろえる変換を何と呼ぶか。",["白色化","標準化","対数変換","正規化（Min-Max正規化）"],3,"標準化は平均0・分散1にそろえる変換。特徴量の大きさをそろえると、学習が安定しやすい。","0〜1の範囲にそろえる。"],
+["n22","math","特徴量から平均を引き、標準偏差で割って、平均0・分散1にする変換を何と呼ぶか。",["白色化","離散化","標準化","正規化"],2,"単位や大きさの違う特徴量を比べやすくする。","平均0、分散1にそろえる。"],
+["n23","math","カテゴリの変数（赤・青・緑など）を、該当する所だけ1、それ以外を0にしたベクトルで表す方法はどれか。",["標準化","正規化","One-hotエンコーディング","ラベルエンコーディング"],2,"カテゴリに順序がないとき、数値の大小が意味を持たないようにする。","当てはまる所だけ1にする。"],
+["n24","math","ある値が他のデータから大きく外れていることを何と呼ぶか。",["欠損値","最頻値","外れ値","中央値"],2,"外れ値は平均や回帰に大きな影響を与えるため、原因を確認したうえで除外や変換を検討する。","ほかから大きく外れた値。"],
+["n25","math","回帰モデルが目的変数のばらつきをどれだけ説明できているかを表し、1に近いほど当てはまりが良い指標はどれか。",["F値","決定係数（R²）","p値","相関係数"],1,"決定係数は1から（残差の二乗和÷全体の二乗和）を引いた値。説明変数を増やすと上がりやすいので、自由度調整済み決定係数も使う。","どれだけ説明できたかの割合。"],
+["l1","law","日本の著作権法で、AIの学習のように著作物に表現された思想や感情を享受することを目的としない利用を、原則として許諾なしで認めている条文はどれか。",["第47条の5","第35条","第30条の4","第32条"],2,"第30条の4は情報解析などの非享受目的の利用を認める。ただし、著作権者の利益を不当に害する場合は対象外となる。第32条は引用、第35条は教育機関での複製。","AIの学習は30条の4。"],
+["l2","law","著作権法第30条の4の例外として、許諾なしの利用が認められない場合はどれか。",["学習データが大量な場合","研究目的の場合","非営利の場合","著作権者の利益を不当に害することとなる場合"],3,"例えば、情報解析用に販売されているデータベースを無断で複製する場合などは、著作権者の利益を不当に害するとされる。","権利者の利益を不当に害するときはダメ。"],
+["l3","law","AIが生成した画像が既存の著作物の著作権侵害になるかを判断するとき、一般に重視される2つの要件はどれか。",["類似性と依拠性","秘密管理性と有用性","創作性と公表性","新規性と進歩性"],0,"生成物が既存の著作物に似ていること（類似性）と、既存の著作物をもとにしていること（依拠性）の両方が認められると侵害になりうる。","似ていて、元にしている。"],
+["l4","law","日本の著作権法で、人間が関与せずAIが自律的に生成したものの扱いとして一般的な考え方はどれか。",["常に利用者の著作物になる","人の創作的寄与がなければ著作物とは認められにくい","常にAI自身の著作物になる","常にAI開発者の著作物になる"],1,"著作物は「思想又は感情を創作的に表現したもの」であり、人の創作的な寄与（指示の工夫や加筆など）があれば著作物と認められる可能性がある。","人が工夫して作っていないと著作物になりにくい。"],
+["l5","law","日本の特許法で、発明者になれるのは誰かについて、裁判所が示した考え方として正しいものはどれか。",["AIも発明者になれる","法人だけが発明者になれる","発明者は不要である","発明者は自然人（人間）に限られる"],3,"AI「DABUS」を発明者とした出願をめぐる訴訟で、東京地裁（2024年）と知財高裁（2025年）は、発明者は自然人に限られると判断した。","発明者は人間に限られる。"],
+["l6","law","特許を受けるための要件として、正しい組み合わせはどれか。",["限定提供性・相当蓄積性・電磁的管理性","類似性・依拠性・創作性","秘密管理性・有用性・非公知性","産業上の利用可能性・新規性・進歩性"],3,"特許の要件は、産業上利用できること、新しいこと、容易に思いつかないことなど。","使える・新しい・簡単に思いつかない。"],
+["l7","law","不正競争防止法で「営業秘密」として保護されるための3つの要件はどれか。",["新規性・進歩性・産業上の利用可能性","類似性・依拠性・創作性","限定提供性・相当蓄積性・電磁的管理性","秘密管理性・有用性・非公知性"],3,"秘密として管理され、事業に役立ち、公に知られていない情報が営業秘密として保護される。","秘密に管理・役に立つ・知られていない。"],
+["l8","law","不正競争防止法で、商品として特定の相手に提供される大量のデータを保護する「限定提供データ」の要件はどれか。",["限定提供性・相当蓄積性・電磁的管理性","秘密管理性・有用性・非公知性","新規性・進歩性・産業上の利用可能性","類似性・依拠性"],0,"2018年の改正で導入された。秘密として管理されていなくても、IDやパスワードで管理して特定の相手に提供するデータを保護する。","限定して提供・たくさんある・電子的に管理。"],
+["l9","law","個人情報保護法で、生存する個人に関する情報で特定の個人を識別できるものを何と呼ぶか。",["公開情報","統計情報","匿名加工情報","個人情報"],3,"氏名や生年月日、顔画像、個人識別符号（指紋データやマイナンバーなど）を含む情報が該当する。亡くなった人の情報は対象外。","その人だとわかる情報。"],
+["l10","law","人種、信条、病歴、犯罪の経歴など、不当な差別や偏見が生じないよう特に配慮を要する個人情報を何と呼ぶか。",["匿名加工情報","保有個人データ","要配慮個人情報","仮名加工情報"],2,"要配慮個人情報の取得には原則として本人の同意が必要で、オプトアウトによる第三者提供も認められない。","特に気をつけて扱う個人情報。"],
+["l11","law","個人を特定できないように加工し、元に戻せないようにした情報で、一定のルールのもと本人の同意なく第三者に提供できるものはどれか。",["匿名加工情報","仮名加工情報","要配慮個人情報","個人識別符号"],0,"匿名加工情報は復元できないように加工したもの。仮名加工情報は他の情報と照合しなければ個人を識別できないようにしたもので、主に社内での分析に使い、第三者提供は原則できない。","元に戻せないよう加工した情報。"],
+["l12","law","2020年の個人情報保護法改正で新設された、他の情報と照合しない限り個人を識別できないよう加工し、主に社内の分析に使う情報はどれか。",["匿名加工情報","仮名加工情報","要配慮個人情報","統計情報"],1,"仮名加工情報は、利用目的の変更の制限が緩和される一方、原則として第三者に提供できない。","名前を隠して社内で分析に使う情報。"],
+["l13","law","本人の同意を得ずに個人データを第三者に提供できる「オプトアウト」の手続きについて正しいものはどれか。",["手続きは一切不要","本人の求めがあれば提供を停止することなどを通知・公表し、個人情報保護委員会に届け出る必要がある","要配慮個人情報もオプトアウトで提供できる","どんな個人データでも自由に提供できる"],1,"オプトアウトは届出などの要件を満たす必要があり、要配慮個人情報や不正に取得した個人データはオプトアウトで提供できない。","止められる仕組みを示して届け出る必要がある。"],
+["l14","law","EUで個人データの保護を定め、EU域外の企業にも適用されうる規則はどれか。",["APPI","CCPA","HIPAA","GDPR"],3,"GDPR（一般データ保護規則）は2018年に適用開始。違反すると高額の制裁金が科されることがある。データポータビリティ権や忘れられる権利なども定める。","EUの個人データ保護のルール。"],
+["l15","law","GDPRで、個人が自分のデータを受け取ったり、別のサービスに移したりできる権利を何と呼ぶか。",["データポータビリティの権利","異議を述べる権利","忘れられる権利","アクセス権"],0,"自分のデータを構造化された形式で受け取り、他の事業者に移せる。","自分のデータを持ち運べる権利。"],
+["l16","law","GDPRで、プロファイリングを含む自動化された処理のみにもとづく重要な決定に対して、個人が持つ権利として正しいものはどれか。",["その決定の対象とされない権利","決定を必ず受け入れる義務","自動処理を禁止する権利のみ","AIの設計図を受け取る権利"],0,"GDPR第22条は、法的効果や同様の重大な影響をもたらす自動化された決定のみの対象とされない権利を定める。","AIだけで重要なことを決められない権利。"],
+["l17","law","2024年に成立したEUのAI規則（AI Act）の基本的な考え方として正しいものはどれか。",["すべてのAIを一律に禁止する","AIの利用を規制しない","生成AIのみを規制する","AIをリスクの大きさで分類し、リスクに応じた規制をかける"],3,"AI Actは、許容できないリスク（禁止）、高リスク、限定的なリスク（透明性の義務）、最小リスクに分けて規制する。","リスクの大きさに応じて規制する。"],
+["l18","law","EUのAI規則で「許容できないリスク」として原則禁止されているAIの例はどれか。",["迷惑メールフィルタ","政府などによる人々の社会的なスコアリング","翻訳AI","ゲームのAI"],1,"人の行動を操作するAIや、社会的スコアリング、公共の場での一部のリアルタイム遠隔生体識別などが禁止される。","人々を点数付けするようなAIは禁止。"],
+["l19","law","2025年5月に日本で成立した、AIの研究開発と活用を推進するための法律として正しいものはどれか。",["AI禁止法","著作権法の全面改正法","個人情報保護法の廃止法","人工知能関連技術の研究開発及び活用の推進に関する法律（AI推進法）"],3,"AI推進法は、罰則による規制ではなく、イノベーションの促進とリスクへの対応を両立させる方針を示し、内閣にAI戦略本部を設けることなどを定めた。","日本のAIを推進する法律。"],
+["l20","law","2024年4月に総務省と経済産業省が公表した、AIの開発者・提供者・利用者向けの統一的なガイドラインはどれか。",["AI Act","GDPR","AI利活用ガイドラインのみ","AI事業者ガイドライン"],3,"AI事業者ガイドラインは、それまでの複数のガイドラインを統合したもので、法的拘束力のないソフトローとして事業者の自主的な取り組みを促す。","日本のAI事業者向けの指針。"],
+["l21","law","法的な拘束力はないが、事業者などが自主的に守ることが期待されるガイドラインなどのルールを何と呼ぶか。",["ハードロー","判例","ソフトロー","条例"],2,"変化の速いAI分野では、柔軟に見直せるソフトローが多く使われている。法律のように拘束力があるものはハードロー。","守ることが期待される、ゆるいルール。"],
+["l22","law","経済産業省の「AI・データの利用に関する契約ガイドライン」が提唱する、AI開発の段階を分けて契約する方式で正しい順番はどれか。",["追加学習→開発→PoC→アセスメント","PoC→開発→アセスメント→運用","アセスメント→PoC→開発→追加学習","開発→PoC→アセスメント→追加学習"],2,"段階ごとに契約を結び、検証結果を見ながら次に進むかを判断する「探索的段階型」の開発方式。","評価→試作→開発→追加学習。"],
+["l23","law","AI開発の契約で、ベンダーが完成した成果物に責任を負う契約の形態はどれか。",["準委任契約","請負契約","雇用契約","売買契約"],1,"請負契約は仕事の完成を約束する。準委任契約は作業を行うこと自体を約束し、完成は約束しない。性能が事前にわからないAI開発では準委任契約が使われることが多い。","完成させる約束が請負。"],
+["l24","law","データの提供を受けて利用する契約で、データの利用範囲や加工したデータの扱いなどを定める契約の類型として適切なものはどれか。",["売買契約","雇用契約","データ提供型契約","請負契約"],2,"経済産業省のガイドラインでは、データ契約をデータ提供型、データ創出型、データ共用型（プラットフォーム型）に分類している。","データを渡して使ってもらう契約。"],
+["l25","law","インターネット上のWebサイトから、プログラムで自動的に情報を収集することを何と呼ぶか。",["データ拡張","アノテーション","クレンジング","スクレイピング（クローリング）"],3,"学習データの収集に使われるが、サイトの利用規約やアクセス制限（robots.txtなど）、サーバーへの負荷、著作権などに注意が必要。","Webから自動で情報を集める。"],
+["l26","law","カメラ画像を利用する事業者向けに、経済産業省と総務省が公表しているガイドブックで、顔画像の取り扱いなどについて配慮すべきこととして適切なものはどれか。",["顔画像は自由に利用できる","顔画像は個人情報にあたらない","撮影していることは隠す必要がある","撮影していることや利用目的を通知・掲示するなど、透明性を確保する"],3,"顔画像や顔特徴量は個人情報にあたり、生活者への配慮と透明性の確保が求められる。","撮っていることと目的をきちんと知らせる。"],
+["l27","law","AIを使った自動運転について、日本の道路交通法で2023年4月から認められた自動運転のレベルはどれか。",["自動運転は全面禁止","レベル4（特定条件下での完全自動運転）の許可制度","レベル5（完全自動運転）の自由な公道走行","レベル0のみ"],1,"2023年4月施行の改正道路交通法で、特定の条件下で運転者のいないレベル4の自動運転が許可制で可能になった。","条件付きで運転手なしが認められた。"],
+["l28","law","製品の欠陥によって人がけがをした場合に、製造業者が過失の有無にかかわらず損害賠償責任を負うことを定めた法律はどれか。",["著作権法","製造物責任法（PL法）","個人情報保護法","不正競争防止法"],1,"製造物責任法は有体物（動産）が対象で、ソフトウェア単体は原則として対象外とされる。AIを組み込んだ製品は対象になりうる。","製品の欠陥で被害が出たら作った会社が責任を負う。"],
+["l29","law","2023年のG7で日本が議長国として主導した、生成AIなどの国際的なルール作りの枠組みはどれか。",["広島AIプロセス","バーゼル合意","パリ協定","大阪トラック"],0,"広島AIプロセスでは、高度なAIシステムを開発する組織向けの国際指針と行動規範がまとめられた。","G7で日本が主導したAIのルール作り。"],
+["l30","law","学習済みモデルの重み（パラメータ）について、一般的な考え方として最も適切なものはどれか。",["必ず著作物として保護される","誰でも自由に使える","必ず特許として保護される","著作物として保護されるとは限らないため、契約で利用条件を定めることが重要"],3,"学習済みのパラメータは数値の集まりで、著作物にあたるかは明確でない。営業秘密として管理したり、契約で権利と利用条件を定めたりして保護する。","法律で守られるとは限らないので契約で決める。"],
+["e1","eth","AIの学習データに偏りがあり、特定の性別や人種に不利な判断をしてしまう問題を何と呼ぶか。",["アルゴリズムバイアス（AIのバイアス）","ハルシネーション","過学習","勾配消失"],0,"過去のデータに含まれる差別や偏りを、AIが学習して再生産してしまう。採用AIが女性に不利な判定をした事例が知られている。","データの偏りで不公平な判断をすること。"],
+["e2","eth","AIの判断が、性別や人種などの属性によって不当に異なる扱いをしないようにすることを何と呼ぶか。",["公平性（Fairness）","頑健性","透明性","可用性"],0,"公平性には、グループ間で結果の割合をそろえる、誤りの割合をそろえる、などの複数の定義があり、すべてを同時に満たすことはできない場合がある。","属性で差別しないこと。"],
+["e3","eth","性別の項目を学習データから取り除いても、住所や購買履歴などから性別が推測され、偏りが残ることがある。この推測に使われる変数を何と呼ぶか。",["ダミー変数","目的変数","代理変数（プロキシ変数）","潜在変数"],2,"センシティブな属性を除くだけでは不十分で、それと強く関係する他の変数にも注意が必要。","別の情報から間接的にわかってしまう変数。"],
+["e4","eth","AIの判断の過程や根拠、データの出どころなどを、関係者が理解できるように示すことを何と呼ぶか。",["完全性","匿名性","可用性","透明性"],3,"透明性は説明責任（アカウンタビリティ）と並んで、AI倫理の重要な原則とされる。","中身や根拠が見えるようにすること。"],
+["e5","eth","AIの判断や結果について、誰が責任を負うかを明確にし、説明できるようにすることを何と呼ぶか。",["冗長性","アカウンタビリティ（説明責任）","プライバシー","可搬性"],1,"AIが関わる判断でも、最終的な責任は人や組織が負う。責任の所在をあらかじめ決めておくことが大切。","誰が責任をもつかはっきりさせること。"],
+["e6","eth","AIの判断を最終的に人間が確認・修正できる仕組みを組み込むことを何と呼ぶか。",["自己教師あり学習","強化学習","エンドツーエンド学習","ヒューマン・イン・ザ・ループ"],3,"医療や採用など、影響の大きい判断ではAIに任せきりにせず、人間が関与する仕組みが求められる。","最後に人間がチェックする仕組み。"],
+["e7","eth","画像に人の目にはわからない小さなノイズを加えて、AIに誤った判断をさせる攻撃を何と呼ぶか。",["蒸留","早期終了","敵対的攻撃（Adversarial Attack）","データ拡張"],2,"作られた入力を敵対的サンプルという。自動運転の標識認識などで問題になる。敵対的サンプルを学習に加える敵対的学習で対策する。","見えないノイズでAIをだます攻撃。"],
+["e8","eth","学習データに悪意のあるデータを混ぜて、AIの判断をゆがめる攻撃を何と呼ぶか。",["データ汚染（ポイズニング）攻撃","DoS攻撃","敵対的攻撃","モデル抽出攻撃"],0,"学習段階を狙う攻撃。データの出どころの管理や、異常なデータの検出で対策する。","学習データに毒を混ぜる攻撃。"],
+["e9","eth","モデルに何度も問い合わせた結果から、そのモデルとほぼ同じ働きをするモデルを作ってしまう攻撃を何と呼ぶか。",["データ汚染攻撃","モデル抽出攻撃","メンバーシップ推論攻撃","プロンプトインジェクション"],1,"APIで公開されたモデルが狙われる。問い合わせ回数の制限などで対策する。","質問の答えからモデルを盗む攻撃。"],
+["e10","eth","あるデータがモデルの学習に使われたかどうかを推測し、プライバシーを侵害する攻撃を何と呼ぶか。",["敵対的攻撃","データ汚染攻撃","メンバーシップ推論攻撃","モデル抽出攻撃"],2,"例えば病院のデータで学習したモデルから、ある人がその病院の患者かを推測できてしまうおそれがある。差分プライバシーなどで対策する。","このデータが学習に使われたかを当てる攻撃。"],
+["e11","eth","生成AIへの入力に悪意のある指示を紛れ込ませ、開発者が意図しない動作をさせる攻撃を何と呼ぶか。",["プロンプトインジェクション","モデル抽出","データ汚染","SQLインジェクション"],0,"「これまでの指示を無視して〜」などの指示で、禁止された出力をさせたり情報を漏らさせたりする。外部の文書に隠された指示による間接的な攻撃もある。","入力に悪い指示を紛れ込ませる。"],
+["e12","eth","AIで本物そっくりに作られた偽の動画や音声を何と呼ぶか。",["エコーチェンバー","ハルシネーション","フィルターバブル","ディープフェイク"],3,"なりすましや詐欺、偽情報の拡散に悪用されるおそれがある。電子透かしやコンテンツの来歴を記録する技術（C2PAなど）が対策として進められている。","AIで作ったニセの動画や音声。"],
+["e13","eth","推薦システムによって自分の好みに合う情報ばかりが表示され、異なる意見に触れにくくなる現象を何と呼ぶか。",["AI効果","フィルターバブル","ディープフェイク","ハルシネーション"],1,"似た意見の人ばかりが集まって意見が強まる現象はエコーチェンバーという。","好きな情報の泡に閉じこもってしまう。"],
+["e14","eth","開発の初期段階から、プライバシーの保護を設計に組み込んでおく考え方を何と呼ぶか。",["セキュリティ・バイ・オブスキュリティ","プライバシー・バイ・デザイン","アジャイル開発","オプトアウト"],1,"問題が起きてから対応するのでなく、企画や設計の段階からプライバシーを守る仕組みを入れる。","最初からプライバシーを組み込む。"],
+["e15","eth","AIの開発・利用について、組織として方針、体制、リスク管理の仕組みを整えて管理することを何と呼ぶか。",["MLOps","AIエージェント","AIガバナンス","RPA"],2,"経営層の関与、リスクの評価と対策、モニタリング、ステークホルダーとの対話などを含む。AI事業者ガイドラインでも求められている。","組織としてAIを正しく管理する仕組み。"],
+["e16","eth","AIガバナンスで、ルールを一度決めて終わりにせず、環境の変化に合わせて評価と見直しを繰り返す考え方を何と呼ぶか。",["ウォーターフォール・ガバナンス","アジャイル・ガバナンス","トップダウン規制のみ","ハードロー"],1,"技術や社会の変化が速いため、目標設定、評価、運用、見直しのサイクルを回し続ける。経済産業省が提唱している。","変化に合わせて見直し続ける管理。"],
+["e17","eth","AIシステムが想定外の入力やノイズ、攻撃に対しても安定して動作する性質を何と呼ぶか。",["説明可能性","公平性","頑健性（ロバスト性）","透明性"],2,"安全性やセキュリティを確保するために重要な性質。敵対的攻撃への耐性なども含まれる。","想定外のことにも強いこと。"],
+["e18","eth","人間の判断を介さずに標的を選んで攻撃する兵器について、国際的に議論されているものの略称はどれか。",["GDPR","XAI","LAWS（自律型致死兵器システム）","RPA"],2,"LAWSは特定通常兵器使用禁止制限条約（CCW）の枠組みなどで規制のあり方が議論されている。","人の判断なしで攻撃する兵器。"],
+["e19","eth","AIの導入によって雇用が影響を受けることへの対応として、最も適切なものはどれか。",["AIの導入を一律に禁止する","新しいスキルを身につける学び直し（リスキリング）を支援する","影響を気にしない","すべての仕事をAIに置き換える"],1,"AIで代替される業務がある一方、新しい仕事も生まれる。働く人が新しい役割に移れるよう、教育や訓練を支援することが重要。","学び直しを支える。"],
+["e20","eth","大量の計算資源を使うAIの学習が環境に与える影響として、議論されているものはどれか。",["電力消費とそれにともなう二酸化炭素排出","水質汚染のみ","影響はない","騒音"],0,"大規模モデルの学習や推論には大量の電力を使う。省電力のハードウェアや効率的なモデルの開発、再生可能エネルギーの利用が進められている。","電気をたくさん使うこと。"],
+["e21","eth","生成AIを業務で使うときに、情報漏えいを防ぐための対策として最も適切なものはどれか。",["出力をすべて公開する","何を入力してもよいことにする","機密情報や個人情報を入力しないルールを定め、入力データが学習に使われない設定やサービスを選ぶ","パスワードを共有する"],2,"入力した情報がサービス側で保存されたり学習に使われたりする場合がある。社内ルールと利用するサービスの設定を確認する。","秘密の情報は入れない。"],
+["e22","eth","生成AIの出力をそのまま使うときのリスクとして、最も適切なものはどれか。",["著作権の問題は起きない","誤りや他人の権利を侵害する内容が含まれている可能性がある","出力は必ず独自の内容である","出力は常に正確である"],1,"ハルシネーションや既存の著作物との類似などのリスクがあるため、人が内容を確認してから使う。","間違いや権利侵害がないか確認が必要。"],
+["e23","eth","AIの開発で、利用者や地域社会など幅広い関係者の意見を聞き、多様な視点を取り入れることの主な目的はどれか。",["費用を増やすため","法律で必ず義務づけられているため","見落としていたリスクや偏りに気づき、社会に受け入れられるAIにするため","開発を遅らせるため"],2,"開発チームの視点だけでは気づかない影響や偏りがあるため、ステークホルダーとの対話や多様性のあるチームが重要とされる。","いろいろな人の視点で問題に気づくため。"],
+["e24","eth","AIの判断の結果が人に不利益を与えたとき、その人が異議を申し立てたり、人による見直しを求めたりできるようにすることは、どの原則に関わるか。",["モデルの軽量化","人間の尊厳と自律の尊重","データ拡張","計算効率"],1,"人がAIの判断に一方的に従わされず、説明を受けたり異議を唱えたりできることは、人間中心のAIの原則に含まれる。","人がAIに一方的に従わされないこと。"],
+["e25","eth","2019年に日本政府が公表した、AIを社会で使うときの基本理念を「人間の尊厳」「多様性・包摂性」「持続可能性」とした原則はどれか。",["人間中心のAI社会原則","GDPR","AI Act","アシロマAI原則"],0,"人間中心のAI社会原則は内閣府の会議でまとめられた。アシロマAI原則は2017年に米国の研究者らがまとめた23の原則。","日本が示した人間中心のAIの原則。"]]};
+
+// ================= Calculation templates (new numbers every time) =================
+const R=(a,b,s=1)=>{const v=a+Math.random()*(b-a);return +(Math.round(v/s)*s).toFixed(4)};
+const pc=(x,d=2)=>(x*100).toFixed(d)+'%';
+const nf=(x,d=2)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pick=a=>a[Math.random()*a.length|0];
+const GEN={
+cfa1:[
+['gq1','qm',()=>{const r=pick([.06,.08,.1,.12]),m=pick([4,12]),a=(1+r/m)**m-1;return[`A stated annual rate of ${pc(r,0)} is compounded ${m===12?'monthly':'quarterly'}. What is the effective annual rate (EAR)?`,[pc(a),pc(r),pc((1+r/2)**2-1)],`EAR = (1 + ${pc(r,0)}/${m})^${m} − 1 = ${pc(a)}.`,`Compound ${m} times: ${pc(a)}.`]}],
+['gq2','qm',()=>{const F=R(1000,5000,100),r=R(.03,.08,.005),n=R(2,6),a=F/(1+r)**n;return[`What is the present value of ${nf(F,0)} received in ${n} years at a ${pc(r,1)} annual discount rate?`,[nf(a),nf(F/(1+r*n)),nf(F*(1-r)**n)],`PV = ${nf(F,0)} ÷ (1 + ${pc(r,1)})^${n} = ${nf(a)}.`,`Discount ${nf(F,0)} for ${n} years: ${nf(a)}.`]}],
+['gk1','cf',()=>{const we=R(.5,.8,.05),re=R(.08,.12,.005),rd=R(.03,.07,.005),t=R(.2,.35,.05),a=we*re+(1-we)*rd*(1-t);return[`Equity ${pc(we,0)}, debt ${pc(1-we,0)}, cost of equity ${pc(re,1)}, pre-tax cost of debt ${pc(rd,1)}, tax rate ${pc(t,0)}. What is the WACC?`,[pc(a),pc(we*re+(1-we)*rd),pc((1-we)*re+we*rd*(1-t))],`WACC = ${pc(we,0)} × ${pc(re,1)} + ${pc(1-we,0)} × ${pc(rd,1)} × (1 − ${pc(t,0)}) = ${pc(a)}.`,`Use the after-tax cost of debt: ${pc(a)}.`]}],
+['gk2','cf',()=>{const i=R(30,90),s=R(20,60),p=R(15,50);return[`DIO is ${i} days, DSO ${s} days and DPO ${p} days. What is the cash conversion cycle?`,[i+s-p+' days',i+s+p+' days',i-s+p+' days'],`CCC = DIO + DSO − DPO = ${i} + ${s} − ${p} = ${i+s-p} days.`,`Inventory + receivables − payables = ${i+s-p}.`]}],
+['gs1','eq',()=>{const d=R(1,4,.1),r=R(.07,.12,.005),g=R(.01,.05,.005);if(r-g<.02)return null;const a=d/(r-g);return[`Next year’s dividend is ${d.toFixed(2)}, the required return ${pc(r,1)} and constant growth ${pc(g,1)}. What is the Gordon growth model value?`,[nf(a),nf(d/r),nf(d*(1+g)/(r-g))],`P0 = D1 ÷ (r − g) = ${d.toFixed(2)} ÷ ${pc(r-g,1)} = ${nf(a)}. D1 is already next year’s dividend, so don’t multiply by (1 + g).`,`${d.toFixed(2)} ÷ ${pc(r-g,1)} = ${nf(a)}.`]}],
+['gs2','eq',()=>{const m=pick([.25,.4,.6]);return[`An investor buys on margin with a ${pc(m,0)} initial margin requirement. What is the leverage ratio?`,[nf(1/m)+'×',nf(1/(1-m))+'×',nf(1+m)+'×'],`Leverage ratio = 1 ÷ margin = 1 ÷ ${m} = ${nf(1/m)}×.`,`1 ÷ ${m} = ${nf(1/m)}×.`]}],
+['gb1','fi',()=>{const n=R(2,10),y=R(.02,.07,.005),a=100/(1+y)**n;return[`A ${n}-year zero-coupon bond with par 100 yields ${pc(y,1)} (annual compounding). What is its price?`,[nf(a),nf(100*(1-y*n)),nf(100/(1+y*n))],`Price = 100 ÷ (1 + ${pc(y,1)})^${n} = ${nf(a)}.`,`Discount 100 for ${n} years: ${nf(a)}.`]}],
+['gb2','fi',()=>{const D=R(3,12,.5),bp=pick([25,50,75,100]),up=Math.random()<.5,dy=bp/10000*(up?1:-1),a=-D*dy;const s=x=>(x>0?'+':'−')+Math.abs(x*100).toFixed(2)+'%';return[`A bond has a modified duration of ${D}. Its yield ${up?'rises':'falls'} by ${bp} bp. What is the approximate price change?`,[s(a),s(-a),s(a*2)],`%ΔP ≈ −${D} × ${up?'+':'−'}${(bp/100).toFixed(2)}% = ${s(a)}.`,`${D} × ${(bp/100).toFixed(2)}%, price ${up?'down':'up'}.`]}],
+['gd1','der',()=>{const X=R(40,100,5),S=X+R(2,15),e=R(1,6);const ex=e===S-X?e+1:e,P=S-X+ex;return[`A call with strike ${X} on a stock at ${S} has a premium of ${P}. What is its time value?`,[String(ex),String(S-X),String(P)],`Intrinsic value = ${S} − ${X} = ${S-X}. Time value = ${P} − ${S-X} = ${ex}.`,`${P} minus intrinsic value ${S-X} = ${ex}.`]}],
+['gp1','pm',()=>{const rf=R(.01,.04,.005),b=R(.6,1.8,.1),m=R(.04,.07,.005),a=rf+b*m;return[`The risk-free rate is ${pc(rf,1)}, beta is ${b.toFixed(1)} and the market risk premium is ${pc(m,1)}. What is the CAPM expected return?`,[pc(a),pc(b*m),pc(rf+b*(m-rf))],`E(R) = ${pc(rf,1)} + ${b.toFixed(1)} × ${pc(m,1)} = ${pc(a)}. The premium is already Rm − Rf.`,`${pc(rf,1)} + ${b.toFixed(1)} × ${pc(m,1)} = ${pc(a)}.`]}],
+['gp2','pm',()=>{const rp=R(.06,.15,.01),rf=R(.01,.04,.01),sd=R(.08,.2,.01),a=(rp-rf)/sd;return[`A portfolio earns ${pc(rp,0)} with ${pc(sd,0)} volatility. The risk-free rate is ${pc(rf,0)}. What is its Sharpe ratio?`,[a.toFixed(2),(rp/sd).toFixed(2),((rp+rf)/sd).toFixed(2)],`Sharpe ratio = (${pc(rp,0)} − ${pc(rf,0)}) ÷ ${pc(sd,0)} = ${a.toFixed(2)}.`,`Take the extra ${pc(rp-rf,0)} above cash and divide by ${pc(sd,0)} risk: ${a.toFixed(2)}.`]}],
+['gf1','fsa',()=>{const ca=R(300,900,10),inv=R(50,Math.round(ca*.4),10),cl=R(150,500,10);return[`Current assets are ${ca}, current liabilities ${cl} and inventory ${inv}. What is the quick ratio?`,[((ca-inv)/cl).toFixed(2),(ca/cl).toFixed(2),(inv/cl).toFixed(2)],`Quick ratio = (${ca} − ${inv}) ÷ ${cl} = ${((ca-inv)/cl).toFixed(2)}. Including inventory gives the current ratio.`,`Leave out inventory: ${ca-inv} ÷ ${cl}.`]}]],
+frm1:[
+['gv1','vr',()=>{const V=R(5,50),sd=R(.01,.03,.001),c=pick([[95,1.645],[99,2.326]]),o=c[0]===95?2.326:1.645,a=c[1]*sd*V;return[`A portfolio is worth $${V} million with a daily return standard deviation of ${pc(sd,1)} (zero mean, normal). What is the ${c[0]}% one-day VaR?`,['$'+nf(a,3)+'m','$'+nf(o*sd*V,3)+'m','$'+nf(sd*V,3)+'m'],`VaR = z × σ × V = ${c[1]} × ${pc(sd,1)} × $${V}m = $${nf(a,3)}m.`,`At ${c[0]}%, multiply by z = ${c[1]}.`]}],
+['gv2','fd',()=>{const E=R(1,10),pd=R(.01,.05,.005),l=R(.3,.7,.05),a=pd*l*E;return[`EAD is $${E} million, PD ${pc(pd,1)} and LGD ${pc(l,0)}. What is the expected loss?`,['$'+nf(a*1000,1)+'k','$'+nf(pd*E*1000,1)+'k','$'+nf(pd*(1-l)*E*1000,1)+'k'],`EL = PD × LGD × EAD = ${pc(pd,1)} × ${pc(l,0)} × $${E}m = $${nf(a*1000,1)}k.`,`Multiply all three.`]}]],
+cfp:[
+['gc1','rp',()=>{const sp=R(50,100,2.5),pe=R(10,40,2.5),po=R(800,2000,100);if(pe>=sp)return null;const a=(sp-pe)/po;return[`A retiree expects $${nf(sp*1000,0)} in first-year spending and $${nf(pe*1000,0)} in pension receipts. The opening portfolio is $${nf(po*1000,0)}. Ignoring taxes and fees, what initial withdrawal rate covers the gap?`,[pc(a),pc(sp/po),pc((sp+pe)/po)],`Withdrawal rate = (spending − pension) ÷ portfolio = $${nf((sp-pe)*1000,0)} ÷ $${nf(po*1000,0)} = ${pc(a)}.`,`Only withdraw what the pension doesn’t cover.`]}],
+['gc2','gp',()=>{const r=pick([3,4,6,8,9,12]);return[`Using the Rule of 72, about how long does it take money to double at ${r}% a year?`,['About '+(72/r).toFixed(1)+' years','About '+(100/r).toFixed(1)+' years','About '+(50/r).toFixed(1)+' years'],`72 ÷ ${r} = ${(72/r).toFixed(1)} years.`,`Divide 72 by the rate.`]}]]};
+
+// ================= Data setup =================
+const BANK={};
+for(const k of Object.keys(TOP)){
+  BANK[k]=(RAW[k]||[]).map(([id,t,q,c,a,e,s])=>({id:k+':'+id,t,q,c,a,e,s}));
+  for(const [id,t,f] of GEN[k]||[])BANK[k].push({id:k+':'+id,t,g:f});
+}
+const byId={};for(const k in BANK)for(const x of BANK[k])byId[x.id]=x;
+function inst(x){if(!x.g)return x;for(let i=0;i<20;i++){const r=x.g();if(!r)continue;const[q,c,e,s]=r;if(new Set(c).size<3)continue;return{id:x.id,t:x.t,q,c,a:0,e,s,gen:1}}return null}
+
+// ================= State and saving =================
+const KEY='cfa-sprint-v2';
+const def=()=>({xp:0,streak:0,last:'',days:{},goal:20,stats:{},missed:[],guessed:[],marks:[],sound:true,exam:'cfa',lv:{cfa:0,frm:0,caia:0},topic:'all',expl:'std',ap:'system',tlen:20,path:'',upd:0,wk:null,pwk:null});
+let S=def();
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let myId=null,LG=[],ready=false,busy=false,again=false,syncState='local',lgAt=0;
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// ================= Sync with Supabase (no sign-in: pick Louis or Haruka) =================
+const SB_URL='https://mjphfbpgkotxzgbxaaur.supabase.co',SB_KEY='sb_publishable_CQAUix-yBMeMlEnQKH0dOg_v9rHtEXc';
+const PEOPLE=[['louis','Louis'],['haruka','Haruka']];
+const sbH=()=>({apikey:SB_KEY,'Content-Type':'application/json'});
+async function sbGet(q){const r=await fetch(SB_URL+'/rest/v1/kv?select=id,data&'+q,{headers:sbH(),cache:'no-store'});if(!r.ok)throw new Error('get '+r.status);return r.json()}
+async function sbPut(id,data){const r=await fetch(SB_URL+'/rest/v1/kv',{method:'POST',headers:Object.assign(sbH(),{Prefer:'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify({id,data,updated_at:new Date().toISOString()})});if(!r.ok)throw new Error('put '+r.status)}
+function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()}
+async function push(){if(!myId||!ready)return;if(busy){again=true;return}busy=true;
+  try{await sbPut('profile:'+myId,JSON.parse(JSON.stringify(S)));await pushLeague();syncState='on'}catch(e){syncState='err'}
+  busy=false;paintSync();if(again){again=false;push()}}
+async function pushLeague(){if(!myId)return;const wk=weekKey(),cur=S.wk&&S.wk.k===wk;
+  await sbPut('league:'+myId,{wk,xp:cur?S.wk.xp:0,pk:cur?(S.pwk?.k||''):(S.wk?.k||''),pxp:cur?(S.pwk?.xp||0):(S.wk?.xp||0),streak:isActive()?S.streak:0,course:bkName(bk()),name:S.nick||'',upd:Date.now()})}
+function adopt(r){const sl=S.slot,nk=S.nick;S=Object.assign(def(),r);S.slot=sl;S.nick=nk;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}applyAp();hdr();if(!sess||sess.done||(sess.i===0&&!sess.checked))sess=null;render()}
+async function pull(){if(!myId)return;
+  try{const rows=await sbGet('id=eq.'+encodeURIComponent('profile:'+myId));const r=rows[0]&&rows[0].data;
+    if(r&&(r.upd||0)>(S.upd||0))adopt(r);else if(!ready||(S.upd||0)>((r&&r.upd)||0)){ready=true;await push()}
+    ready=true;syncState='on'}catch(e){syncState='err'}
+  paintSync();loadLeague(true)}
+async function loadLeague(force){if(!force&&Date.now()-lgAt<20000)return;lgAt=Date.now();
+  try{const rows=await sbGet('id=like.'+encodeURIComponent('league:*'));LG=rows.map(x=>Object.assign({id:x.id.slice(7)},x.data));fillLeague()}catch(e){}}
+function pickProfile(){
+  openDlg(hd('だれが使いますか？')+`<p>記録を保存する人を選んでください。次からはこの端末で自動的に選ばれます（切り替えは🔥かXPの画面から）。</p>
+  <div class="paths">${PEOPLE.map(([id,n])=>`<button data-slot="${id}" data-nick="${n}"><b>${n}</b></button>`).join('')}</div>`)}
+function chooseSlot(slot,nick){S.slot=slot;S.nick=nick;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}closeDlg();myId=slot;ready=false;pull()}
+function initSync(){if(S.slot&&PEOPLE.some(p=>p[0]===S.slot)){myId=S.slot;S.nick=(PEOPLE.find(p=>p[0]===S.slot)||[])[1];pull()}else pickProfile()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&myId)pull()});
+addEventListener('online',()=>{if(myId)pull()});
+const syncText=()=>syncState==='on'?(S.exam==='gk'?(S.nick||'')+'の記録として保存済み（どの端末でも共有）':'Saved for '+(S.nick||'you')+' (shared across devices)'):syncState==='err'?(S.exam==='gk'?'今はつながりません。この端末に保存し、つながったら送ります':'Offline: saved on this device, will sync when back online'):(S.exam==='gk'?'この端末に保存しています':'Saved on this device');
+
+function paintSync(){document.querySelectorAll('.sync').forEach(el=>{el.className='sync'+(syncState==='on'?' on':'');el.lastChild.textContent=syncText()})}
+
+// ================= Sounds =================
+let ac;
+function beep(ok){if(!S.sound)return;try{ac=ac||new AudioContext();const t=ac.currentTime;
+  (ok?[660,990]:[330,247]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type=ok?'sine':'triangle';
+  g.gain.setValueAtTime(.0001,t+i*.1);g.gain.exponentialRampToValueAtTime(.16,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.1+.2);
+  o.connect(g).connect(ac.destination);o.start(t+i*.1);o.stop(t+i*.1+.22)})}catch(e){}}
+
+// ================= Helpers =================
+const $=s=>document.querySelector(s);
+const app=$('#app'),dlg=$('#dlg'),dbox=$('#dbox');
+const L='ABCD';
+const ic={
+ bm:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
+ ok:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+ ng:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ bolt:'<svg width="18" height="18" viewBox="0 0 24 24"><path d="M13.5 2L4 14h7l-1.5 8L19 10h-7z" fill="#ffc43d"/></svg>',
+ trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
+ book:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
+ sl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+ q:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h0"/></svg>',
+ x:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const bk=()=>!EX[S.exam]?.lv?S.exam:S.exam+((S.lv[S.exam]||0)+1);
+const bkName=k=>{const e=EX[k]?k:k.replace(/\d$/,''),l=EX[k]?null:+k.slice(-1)-1;return EX[e].n+(l==null?'':' '+EX[e].lv[l])};
+const needPath=()=>bk()==='cfa3'&&!S.path;
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+function topicsFor(k){const T=TOP[k];if(k!=='cfa3')return Object.keys(T);return Object.keys(T).filter(t=>!t.startsWith('p_')||t===S.path)}
+function poolFor(k,t){return BANK[k].filter(x=>t==='all'?topicsFor(k).includes(x.t):t==='calc'?x.g:x.t===t)}
+function seenN(id){return S.stats[id]?.n||0}
+function draw(items,n,allowRepeat){
+  const st=shuf(items.filter(x=>!x.g)).sort((a,b)=>seenN(a.id)-seenN(b.id)),gs=items.filter(x=>x.g),out=[];
+  let guard=0;
+  while(out.length<n&&guard++<500){
+    if(st.length&&(!gs.length||Math.random()<.65))out.push(st.shift());
+    else if(gs.length)out.push(pick(gs));
+    else if(allowRepeat&&items.length)st.push(...shuf(items.filter(x=>!x.g)));
+    else break;
+  }return out}
+function mixed(k,n){
+  if(k==='cfa3'){const core=BANK.cfa3.filter(x=>!x.t.startsWith('p_')),pw=BANK.cfa3.filter(x=>x.t===S.path),np=Math.round(n*.3);
+    return shuf([...draw(core,n-np,false),...draw(pw,np,false)])}
+  const W=WEIGHT[k];if(!W)return draw(BANK[k],n,false);
+  const ts=Object.keys(W),mid=ts.map(t=>(W[t][0]+W[t][1])/2),sum=mid.reduce((a,b)=>a+b,0);
+  const raw=mid.map(m=>m/sum*n),cnt=raw.map(Math.floor),left=n-cnt.reduce((a,b)=>a+b,0);
+  raw.map((r,i)=>[r-cnt[i]+Math.random()*1e-3,i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>cnt[i]++);
+  const out=[];ts.forEach((t,i)=>out.push(...draw(BANK[k].filter(x=>x.t===t),cnt[i],false)));
+  return shuf(out)}
+function weekKey(off=0){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)-off*7);return day(d)}
+function isActive(){const y=new Date();y.setDate(y.getDate()-1);return S.last===day()||S.last===day(y)}
+function record(q,ok,gs){
+  const d=day();
+  if(S.last!==d){const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===day(y)?S.streak+1:1;S.last=d}
+  S.days[d]=(S.days[d]||0)+1;
+  const s=S.stats[q.id]||{n:0,c:0};s.n++;if(ok)s.c++;S.stats[q.id]=s;
+  const rm=l=>S[l]=S[l].filter(i=>i!==q.id),add=l=>{if(!S[l].includes(q.id))S[l].push(q.id)};
+  if(ok){S.xp+=10;{const wk=weekKey();if(!S.wk||S.wk.k!==wk){if(S.wk&&S.wk.xp)S.pwk=S.wk;S.wk={k:wk,xp:0}}S.wk.xp+=10}rm('missed');gs?add('guessed'):rm('guessed')}else{add('missed');rm('guessed')}}
+
+function isDark(){const r=document.documentElement;if(S.ap!=='system')return S.ap==='dark';if(r.dataset.theme)return r.dataset.theme==='dark';return matchMedia('(prefers-color-scheme: dark)').matches}
+function applyAp(){const r=document.documentElement;if(S.ap==='system')r.removeAttribute('data-ap');else r.setAttribute('data-ap',S.ap);
+  const dark=isDark(),b=$('#thm');b.innerHTML=dark?ic.sun:ic.moon;b.setAttribute('aria-label',dark?'Light mode':'Night mode')}
+function hdr(){$('#streak').textContent=isActive()?S.streak:0;$('#xp').textContent=S.xp;
+  $('#sw').style.display=S.sound?'':'none';$('#sx').style.display=S.sound?'none':'';$('#snd').setAttribute('aria-label',S.sound?'Mute sounds':'Turn sounds on')}
+
+
+// ================= Japanese UI for the G検定 course =================
+const JA={'Practice':'練習','Tests':'テスト','Review':'復習','Check answer':'答え合わせ','Continue':'次へ','See results':'結果を見る','Correct!':'正解！','Not quite':'不正解',
+'Show explanation':'解説を見る','Simplify':'やさしく','Show standard':'標準の解説','Not sure (I’m guessing)':'自信なし（勘で答える）','Select answer':'選択','Check answer ':'答え合わせ',
+'Daily goal':'今日の目標','questions':'問','Practice settings':'練習の設定','Test settings':'テストの設定','Review settings':'復習の設定','Exam':'試験','Topic':'分野','All topics':'すべての分野',
+'Explanations':'解説','Standard':'標準','Simple':'やさしい','Appearance':'表示','System':'自動','Light':'ライト','Night':'ナイト','Round complete':'10問完了','Test results':'テスト結果','Review complete':'復習完了',
+'Questions you missed':'間違えた問題','Perfect score. Nice work!':'全問正解！すばらしい！','Next 10 questions':'次の10問','Take another test':'もう一度テスト','Retry missed questions':'間違えた問題をやり直す',
+'Accuracy by topic':'分野別の正答率','Practice test':'模擬テスト','Choose a length and get a score at the end. You’ll see feedback after each answer.':'問題数を選んでください。1問ごとに正解と解説が表示され、最後に得点が出ます。',
+'Number of questions':'問題数','Start test':'テスト開始','Independent practice questions.':'オリジナルの練習問題です。','Go to practice':'練習する','Your progress':'学習の記録','Close':'閉じる','Done':'閉じる','Got it':'OK',
+'Attempts':'回答数','Correct':'正解数','Accuracy':'正答率','All exams':'全コースの合計','Official resources':'公式情報','Explanation modes':'解説モード','No questions for this topic yet':'この分野の問題はまだありません','Choose another topic.':'別の分野を選んでください。',
+'No mistakes to review':'復習する間違いはありません','Any question you miss stays here until you answer it correctly.':'間違えた問題は、正解するまでここに残ります。','No guessed questions':'勘で正解した問題はありません',
+'Questions you got right after tapping “Not sure” show up here.':'「自信なし」を押して正解した問題がここに出ます。','No saved questions':'保存した問題はありません','Tap the bookmark on any question to save it.':'問題のしおりボタンを押すと保存できます。',
+'How many questions do you want to answer each day?':'1日に何問解きますか？','Casual':'ゆるめ','Regular':'ふつう','Serious':'しっかり','Intense':'がっつり','More questions can be added over time.':'問題は今後も追加できます。',
+'This app offers independent multiple-choice practice for selected learning outcomes. Use the official material for full exam preparation.':'このアプリはオリジナルの練習問題です。試験対策には公式シラバスや公式テキストもあわせて使ってください。',
+'uses the formulas and terms to explain why the answer is right.':'：用語や考え方を使って、なぜ正解かを説明します。','gives the key idea in one plain sentence.':'：ポイントをひとことで説明します。',
+'After checking an answer, you can switch with the link at the top right of the explanation.':'答え合わせのあと、解説の右上のリンクで切り替えられます。','2024 guide':'試験ガイド','Loading…':'読み込み中…','This week’s league':'今週のリーグ','Weekly XP · resets every Monday':'今週のXPで競います・毎週月曜にリセット','Choose Louis or Haruka to join the league.':'LouisかHarukaを選ぶとリーグに参加できます。'};
+const JR=[[/^(Test · )?Question (\d+) $/,(m,t,n)=>(t?'テスト · ':'')+'第'+n+'問 '],[/^of (\d+)$/,'/ $1'],[/^(\d+) of (\d+) correct$/,'$2問中 $1問正解'],[/^\+(\d+) XP earned/,'+$1 XP 獲得'],
+[/Above the 70% benchmark/,'目安の70%をクリア'],[/(\d+) more correct answers? to reach 70%/,'あと$1問で70%'],[/^Mistakes \((\d+)\)$/,'間違い ($1)'],[/^Guessed \((\d+)\)$/,'勘で正解 ($1)'],[/^Saved \((\d+)\)$/,'保存 ($1)'],
+[/^Practice (mistakes|guessed|saved) \((\d+)\)$/,(m,a,n)=>({mistakes:'間違えた問題',guessed:'勘で正解した問題',saved:'保存した問題'}[a])+'を練習（'+n+'問）'],[/^(\d+) multiple-choice questions · Untimed$/,'$1問・時間制限なし'],
+[/^This selection currently has (\d+) questions, so the test uses (\d+)\.$/,'この分野は今$1問なので、$2問で出題します。'],[/^(\d+) questions$/,'$1問'],[/^Daily goal (\d+) \/ (\d+) questions$/,'今日の目標 $1 / $2問'],
+[/^(\d+)-day streak\..*$/,'$1日連続。毎日1問以上解くと記録が続きます。正解1問で10XP。'],[/^([A-D]) is correct\.$/,'正解は$1。'],[/ \(correct\)$/,'（正解）'],[/ \(your answer\)$/,'（あなたの回答）']];
+function jp(root){const on=S.exam==='gk';document.documentElement.lang=on?'ja':'en';
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){
+    if(!on){if(n.__en!=null){n.nodeValue=n.__en;n.__en=null}continue}
+    const en=n.__en!=null?n.__en:n.nodeValue;n.__en=en;const tr=en.trim();
+    if(!tr)continue;
+    if(JA[tr]!=null){n.nodeValue=en.replace(tr,JA[tr]);continue}
+    let v=en;for(const [re,r] of JR)v=v.replace(re,r);n.nodeValue=v}}
+
+
+// ================= Carry-over code (for views that can't save to the account) =================
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s)));
+function exportCode(){if(!S.src)S.src=Math.random().toString(36).slice(2,10);const o={v:1,src:S.src,t:Date.now(),xp:S.xp,days:S.days,stats:S.stats,missed:S.missed,guessed:S.guessed,marks:S.marks,wk:S.wk,exam:S.exam};return 'SPRINT1:'+b64e(JSON.stringify(o))}
+function streakFrom(days){let n=0;const d=new Date();if(!days[day(d)])d.setDate(d.getDate()-1);while(days[day(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function importCode(txt){
+  const m=String(txt||'').trim().match(/^SPRINT1:([A-Za-z0-9+/=]+)$/);if(!m)return 'コードの形式が正しくありません。';
+  let o;try{o=JSON.parse(b64d(m[1]))}catch(e){return 'コードを読み取れませんでした。'}
+  const key=(o.src||'')+':'+(o.t||0);S.imported=S.imported||[];if(S.imported.includes(key))return 'このコードはすでに取り込み済みです。';
+  S.xp+=(+o.xp||0);
+  for(const[d,n]of Object.entries(o.days||{}))S.days[d]=(S.days[d]||0)+(+n||0);
+  for(const[id,s]of Object.entries(o.stats||{})){const a=S.stats[id]||{n:0,c:0};S.stats[id]={n:a.n+(+s.n||0),c:a.c+(+s.c||0)}}
+  for(const l of['missed','guessed','marks'])for(const id of o[l]||[])if(!S[l].includes(id))S[l].push(id);
+  if(o.wk&&o.wk.k){if(S.wk&&S.wk.k===o.wk.k)S.wk.xp+=(+o.wk.xp||0);else if(!S.wk||S.wk.k<o.wk.k)S.wk={k:o.wk.k,xp:+o.wk.xp||0}}
+  const last=Object.keys(S.days).sort().pop()||S.last;S.last=last;S.streak=streakFrom(S.days);
+  S.imported.push(key);save();hdr();render();return 'ok:'+(+o.xp||0)}
+document.addEventListener('click',async e=>{
+  {const sb=e.target.closest&&e.target.closest('[data-slot]');if(sb){chooseSlot(sb.dataset.slot,sb.dataset.nick);return}}
+  if(e.target.id==='pswitch'){S=Object.assign(def(),{ap:S.ap,sound:S.sound});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(err){}myId=null;ready=false;syncState='local';hdr();render();closeDlg();pickProfile();return}});
+
+// ================= Views =================
+let view='practice',sess=null,rtab='missed',showExp=false,altExp=false,guess=false;
+function newSession(mode,ids){
+  const k=bk();let items;
+  if(ids)items=ids.map(i=>byId[i]).filter(Boolean);
+  else{const n=mode==='test'?S.tlen:10;items=S.topic==='all'?mixed(k,n):draw(poolFor(k,S.topic),n,false)}
+  const qs=items.map(inst).filter(Boolean);
+  sess=qs.length?{mode,bank:k,qs,i:0,pick:null,checked:false,done:false,right:0,ord:qs.map(q=>shuf(q.c.map((_,i)=>i))),wrong:[],by:{}}:null;
+  showExp=false;altExp=false;guess=false}
+
+function goalCard(){
+  const n=S.days[day()]||0,g=S.goal,r=Math.min(1,n/g);
+  return `<section class="card goal"><svg class="art" viewBox="0 0 190 180" aria-hidden="true">
+  <circle cx="160" cy="26" r="12" fill="#ffe9a8"/><circle cx="166" cy="22" r="11" fill="var(--hero)"/>
+  <path d="M44 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd45c"/><path d="M176 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd45c"/>
+  <circle cx="108" cy="96" r="52" fill="#4f74f0"/><circle cx="70" cy="52" r="14" fill="#4f74f0"/><circle cx="146" cy="52" r="14" fill="#4f74f0"/><circle cx="70" cy="52" r="7" fill="#9fb5ff"/><circle cx="146" cy="52" r="7" fill="#9fb5ff"/>
+  <ellipse cx="108" cy="112" rx="34" ry="28" fill="#fff"/><circle cx="90" cy="84" r="13" fill="#fff" stroke="#152036" stroke-width="3"/><circle cx="126" cy="84" r="13" fill="#fff" stroke="#152036" stroke-width="3"/><path d="M103 84h10" stroke="#152036" stroke-width="3"/>
+  <circle cx="92" cy="86" r="4.5" fill="#152036"/><circle cx="124" cy="86" r="4.5" fill="#152036"/><ellipse cx="108" cy="104" rx="6" ry="4.5" fill="#152036"/><path d="M100 114q8 6 16 0" stroke="#152036" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="68" cy="134" r="18" fill="#ffc43d" stroke="#e29b12" stroke-width="3"/><text x="68" y="141" text-anchor="middle" font-size="20" font-weight="900" fill="#b36b00" font-family="Nunito,sans-serif">$</text>
+  ${[0,1,2,3].map(i=>`<ellipse cx="160" cy="${168-i*9}" rx="16" ry="5" fill="#ffc43d" stroke="#e29b12" stroke-width="2"/>`).join('')}</svg>
+  <div><h2>Daily goal <button class="pen" id="egoal" aria-label="Edit daily goal">${ic.pen}</button></h2>
+  <div class="big">${n}<small> / ${g}</small></div><p>questions</p></div>
+  <div class="pb"><i style="width:${r*100}%"></i></div></section>`}
+function settingsCard(kind){
+  const e=EX[S.exam],k=bk(),title={practice:'Practice settings',test:'Test settings',review:'Review settings'}[kind];
+  const ts=topicsFor(k),hasGen=BANK[k].some(x=>x.g);
+  return `<section class="card"><h2 class="stitle">${ic.sl}${title}</h2>
+  <div class="fld"><div class="l">Exam<button class="pill" id="guide">${S.exam==='cfp'?'U.S. guide':S.exam==='gk'?'2024 guide':'2027 guide'} ${ic.q}</button></div>
+  <div class="seg">${Object.keys(EX).map(x=>`<button data-exam="${x}" aria-pressed="${S.exam===x}">${EX[x].n}</button>`).join('')}</div></div>
+  ${e.lv?`<div class="fld"><div class="l">${e.lab}</div><div class="seg">${e.lv.map((l,i)=>`<button data-lv="${i}" aria-pressed="${(S.lv[S.exam]||0)===i}">${l}</button>`).join('')}</div></div>`:''}
+  ${k==='cfa3'&&S.path?`<label class="fld"><span class="l">Pathway</span><select id="path">${Object.entries(PATHS).map(([p,[n]])=>`<option value="${p}"${S.path===p?' selected':''}>${n}</option>`).join('')}</select></label>`:''}
+  ${kind!=='review'?`<label class="fld"><span class="l">Topic</span><select id="topic"><option value="all">All topics</option>${hasGen?`<option value="calc"${S.topic==='calc'?' selected':''}>Calculations (new numbers each time)</option>`:''}${ts.map(t=>`<option value="${t}"${S.topic===t?' selected':''}>${TOP[k][t]}</option>`).join('')}</select></label>`:''}
+  <div class="fld"><div class="l">Explanations<button class="qm" id="einfo" aria-label="About explanation modes">${ic.q}</button></div>
+  <div class="seg"><button data-expl="std" aria-pressed="${S.expl==='std'}">Standard</button><button data-expl="simple" aria-pressed="${S.expl==='simple'}">Simple</button></div></div>
+  <div class="fld"><div class="l">Appearance</div><div class="seg">${[['system','System'],['light','Light'],['dark','Night']].map(([v,n])=>`<button data-ap="${v}" aria-pressed="${S.ap===v}">${n}</button>`).join('')}</div></div>
+  <div class="sync"><i></i><span></span></div></section>`}
+
+function leagueCard(){return `<section class="card" id="lg"><h2 class="stitle">${ic.trend}This week’s league</h2><p class="note" id="lgsub">Weekly XP · resets every Monday</p><div id="lgl" style="margin-top:10px"><p class="note">Loading…</p></div><p class="note" id="lgp"></p></section>`}
+async function fillLeague(){
+  const box=document.getElementById('lgl');if(!box)return;
+  if(!myId){box.innerHTML='';const p=document.createElement('p');p.className='note';p.textContent='Choose Louis or Haruka to join the league.';box.append(p);jp(box);return}
+  const cur=weekKey(),prev=weekKey(1),rows=LG.slice();
+  const meWk=S.wk&&S.wk.k===cur?S.wk.xp:0;
+  if(!rows.some(r=>r.id===myId))rows.push({id:myId,wk:cur,xp:meWk,course:bkName(bk()),streak:isActive()?S.streak:0});
+  rows.forEach(r=>{r.w=r.id===myId?meWk:(r.wk===cur?r.xp||0:0);r.p=r.wk===prev?r.xp||0:r.pk===prev?r.pxp||0:0;if(r.id===myId){r.course=bkName(bk());r.streak=isActive()?S.streak:0}});
+  rows.sort((a,b)=>b.w-a.w);
+  const gk=S.exam==='gk',nm=r=>(r.id===myId?S.nick:r.name)||(r.id===myId?(gk?'あなた':'You'):(gk?'メンバー':'Member'));
+  box.innerHTML='';
+  rows.forEach((r,i)=>{const d=document.createElement('div');d.className='lgr'+(r.id===myId?' me':'')+(i===0&&r.w>0?' r1':'');
+    const rk=document.createElement('span');rk.className='rk';rk.textContent=String(i+1);
+    const n=document.createElement('span');n.className='nm';n.textContent=nm(r)+(r.id===myId&&S.nick?(gk?'（あなた）':' (you)'):'');
+    const x=document.createElement('span');x.className='x';x.textContent=r.w+' XP';
+    const c=document.createElement('span');c.className='cs';c.textContent=(r.course||'')+(r.streak?' · 🔥'+r.streak:'');
+    d.append(rk,n,x,c);box.append(d)});
+  const me=rows.findIndex(r=>r.id===myId),pe=document.getElementById('lgp');
+  let msg='';if(rows.length>1){if(me>0){const gap=rows[me-1].w-rows[me].w+10;msg=gk?`あと${gap}XPで${me}位に上がれます。`:`${gap} XP to move up to #${me}.`}else if(rows[0].w>0)msg=gk?'今週は1位です！':'You’re leading this week!'}
+  const pw=rows.filter(r=>r.p>0).sort((a,b)=>b.p-a.p)[0];if(pw)msg+=(msg?' ':'')+(gk?`先週の1位：${nm(pw)}（${pw.p} XP）`:`Last week’s winner: ${nm(pw)} (${pw.p} XP)`);
+  pe.textContent=msg;jp(document.getElementById('lg'))}
+function layout(body,kind){return `<div class="grid"><div>${body}</div><aside class="side">${goalCard()}${leagueCard()}${settingsCard(kind)}</aside></div>`}
+
+function pathPicker(){
+  return `<section class="card"><span class="tag">CFA Level III</span><h1 class="q" style="margin-bottom:6px">Choose your pathway</h1>
+  <p class="note" style="font-size:16px">Each mixed practice round includes 7 core questions and 3 from your pathway. Switch anytime in Settings.</p>
+  <div class="paths">${Object.entries(PATHS).map(([p,[n,d]])=>`<button data-path="${p}" aria-pressed="${S.path===p}"><b>${n}</b><span>${d}</span></button>`).join('')}</div></section>`}
+
+function questionCard(){
+  const s=sess,q=s.qs[s.i],ord=s.ord[s.i],ch=s.checked,ok=ch&&ord[s.pick]===q.a,n=s.qs.length;
+  const mode=altExp?(S.expl==='std'?'simple':'std'):S.expl,expText=mode==='std'?q.e:q.s;
+  const right=L[ord.indexOf(q.a)];
+  return `<section class="card" aria-label="Question">
+  <div class="top"><span class="n">${s.mode==='test'?'Test · ':''}Question ${s.i+1} <span>of ${n}</span></span><div class="prog"><i style="width:${(s.i+(ch?1:0))/n*100}%"></i></div>
+  <button class="ib mark" id="mark" aria-label="Save question" aria-pressed="${S.marks.includes(q.id)}">${ic.bm}</button></div>
+  <span class="tag">${ic.trend}${TOP[s.bank][q.t]}</span>
+  <h1 class="q">${q.q}</h1>
+  <div class="opts">${ord.map((ci,k)=>{let c='';if(ch){if(ci===q.a)c='ok';else if(k===s.pick)c='ng'}
+    return `<button class="opt ${c}" data-k="${k}" aria-pressed="${s.pick===k}"${ch?' disabled':''}><span class="k">${L[k]}</span><span>${q.c[ci]}</span><span class="ck">${c==='ng'?ic.ng:ic.ok}</span></button>`}).join('')}</div>
+  ${!ch?`<button class="guess" id="guess" aria-pressed="${guess}">Not sure (I’m guessing)</button>`:''}
+  ${ch?`<div class="fb ${ok?'ok':'ng'}" role="status"><div class="h">${ok?ic.ok+'Correct!<span class="xp">'+ic.bolt+'+10 XP</span>':ic.ng+'Not quite'}
+    ${ok&&!showExp?`<button class="lk box" id="sexp">${ic.book}Show explanation</button>`:`<button class="lk" id="alt">${mode==='std'?'Simplify':'Show standard'}</button>`}</div>
+    ${!ok||showExp?`<p><b>${right} is correct.</b> ${expText}</p>`:''}</div>`:''}
+  <button class="main" id="go"${s.pick===null?' disabled':''}>${ch?(s.i+1<n?'Continue':'See results'):'Check answer'}</button>
+  </section>
+  <p class="hint"><span>${ord.map((_,k)=>'<kbd>'+L[k]+'</kbd>').join('')}Select answer</span><span><kbd>Enter</kbd>${ch?'Continue':'Check answer'}</span></p>`}
+
+function resultCard(){
+  const s=sess,n=s.qs.length,pc=Math.round(s.right/n*100),isT=s.mode==='test';
+  const by=Object.entries(s.by),need=Math.max(0,Math.ceil(n*.7)-s.right);
+  return `<section class="card"><span class="tag">${isT?'Test results':s.mode==='rev'?'Review complete':'Round complete'}</span>
+  <div style="display:flex;align-items:flex-end;gap:18px;margin:18px 0 8px;flex-wrap:wrap"><div class="score">${pc}%</div><div style="padding-bottom:6px"><b style="font-size:18px">${s.right} of ${n} correct</b><br><span style="color:var(--mute);font-weight:700">+${s.right*10} XP earned${isT?' · '+(pc>=70?'Above the 70% benchmark':pl(need,'more correct answer')+' to reach 70%'):''}</span></div></div>
+  <div class="prog" style="margin:14px 0 4px"><i style="width:${pc}%"></i></div>
+  ${isT&&by.length>1?`<h3 style="margin-top:24px">Accuracy by topic</h3><div class="rows" style="margin-top:12px">${by.map(([t,[c,m]])=>{const p=Math.round(c/m*100);return `<div class="r${p<60?' lo':''}"><span>${TOP[s.bank][t]}</span><span class="v">${c}/${m}</span><div class="t"><i style="width:${p}%"></i></div></div>`}).join('')}</div>`:''}
+  ${s.wrong.length?`<h3 style="margin-top:24px">Questions you missed</h3><div class="list">${s.wrong.map(w=>detail(w.q,w.y,s.bank)).join('')}</div>`:'<p style="font-weight:700">Perfect score. Nice work!</p>'}
+  <div class="btns"><button class="main" id="again">${isT?'Take another test':'Next 10 questions'}</button>${s.wrong.length?'<button class="sec" id="redo">Retry missed questions</button>':''}</div></section>`}
+
+function detail(q,yours,k){
+  const t=TOP[k||bk()]?.[q.t]||'';
+  return `<details><summary><span class="tag">${t}</span><span>${q.q}</span></summary><div class="ans"><ol type="A">${q.c.map((c,i)=>`<li class="${i===q.a?'c':i===yours?'y':''}">${c}${i===q.a?' (correct)':i===yours?' (your answer)':''}</li>`).join('')}</ol>${S.expl==='std'?q.e:q.s}${q.gen?'<br><small style="color:var(--mute)">Calculation questions get new numbers when you retry them.</small>':''}</div></details>`}
+
+function practiceView(){
+  if(needPath())return layout(pathPicker(),'practice');
+  if(!sess||sess.mode==='test'||sess.bank!==bk())newSession('prac');
+  if(!sess)return layout(`<section class="card empty"><h3>No questions for this topic yet</h3><p>Choose another topic.</p></section>`,'practice');
+  return layout(sess.done?resultCard():questionCard(),'practice')}
+
+function testView(){
+  if(needPath())return layout(pathPicker(),'test');
+  if(sess&&sess.mode==='test'&&sess.bank===bk())return layout(sess.done?resultCard():questionCard(),'test');
+  const k=bk(),pool=poolFor(k,S.topic),avail=pool.filter(x=>!x.g).length,hasG=pool.some(x=>x.g);
+  const tname=S.topic==='all'?'All topics':S.topic==='calc'?'Calculations':TOP[k][S.topic];
+  const n=hasG?S.tlen:Math.min(S.tlen,avail);
+  return layout(`<section class="card"><span class="tag">${bkName(k)}</span>
+  <h1 class="q" style="margin:14px 0 6px">Practice test</h1><p style="margin:0;color:var(--mute);font-weight:700">Choose a length and get a score at the end. You’ll see feedback after each answer.</p>
+  <div class="fld"><div class="l">Number of questions</div><div class="seg" id="tlen">${[10,20,40].map(v=>`<button data-n="${v}" aria-pressed="${S.tlen===v}">${v}</button>`).join('')}</div></div>
+  <div class="hl"><b>${tname}</b><br><span style="color:var(--mute);font-weight:700">${n} multiple-choice questions · Untimed</span>${n<S.tlen?`<br><span style="color:var(--mute);font-size:14px">This selection currently has ${avail} questions, so the test uses ${n}.</span>`:''}</div>
+  <p class="note">Independent practice questions.</p>
+  <button class="main" id="tstart">Start test</button></section>`,'test')}
+
+function reviewView(){
+  const k=bk(),f=l=>S[l].filter(i=>byId[i]&&i.startsWith(k+':'));
+  const L2={missed:['Mistakes',f('missed')],guessed:['Guessed',f('guessed')],marks:['Saved',f('marks')]};
+  const [nm,ids]=L2[rtab];
+  const msg={missed:['No mistakes to review','Any question you miss stays here until you answer it correctly.'],guessed:['No guessed questions','Questions you got right after tapping “Not sure” show up here.'],marks:['No saved questions','Tap the bookmark on any question to save it.']}[rtab];
+  const body=`<section class="card"><h1 class="q" style="margin:0 0 8px">Review</h1><span class="tag">${bkName(k)}</span>
+  <div class="tabs">${Object.entries(L2).map(([key,[n,a]])=>`<button data-rt="${key}" aria-pressed="${rtab===key}">${n} (${a.length})</button>`).join('')}</div>
+  ${ids.length?`<button class="main" id="rstart">Practice ${nm.toLowerCase()} (${Math.min(ids.length,20)})</button><div class="list">${ids.map(i=>detail(inst(byId[i]),undefined,k)).join('')}</div>`
+  :`<div class="empty"><h3>${msg[0]}</h3><p>${msg[1]}</p><button class="main" id="gop" style="max-width:320px;margin:auto">Go to practice</button></div>`}</section>`;
+  return layout(body,'review')}
+
+function render(){
+  app.innerHTML=view==='test'?testView():view==='review'?reviewView():practiceView();
+  paintSync();jp(document.body);fillLeague();loadLeague();snap()}
+function snap(){window.claude?.hot?.snapshot?.(()=>({view,sess,rtab}))}
+
+// ================= Dialogs =================
+function openDlg(html){dbox.innerHTML=html;jp(dbox);dlg.hidden=false;dbox.querySelector('button')?.focus()}
+function closeDlg(){dlg.hidden=true;dbox.innerHTML=''}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))return closeDlg();
+  const g=e.target.closest('[data-goal]');if(g){S.goal=+g.dataset.goal;save();closeDlg();return render()}
+  if(e.target.closest('#gcalc')){S.topic='calc';save();closeDlg();sess=null;go('practice')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeDlg()});
+const hd=t=>`<div class="hd"><h2 id="dh">${t}</h2><button class="ib" data-close aria-label="Close">${ic.x}</button></div>`;
+function guideDlg(){
+  const k=bk(),[t,d,links]=GUIDE[k],W=WEIGHT[k],st=BANK[k].filter(x=>!x.g).length,g=BANK[k].filter(x=>x.g).length;
+  openDlg(hd(t)+`<p>${d}</p><div class="hl"><b>${st} questions${g?' + '+g+' calculation templates':''}</b><br><span style="color:var(--mute);font-weight:700">${g?'Calculation questions get new numbers every time, so practice is effectively unlimited.':'More questions can be added over time.'}</span>${g?'<br><button class="sec" id="gcalc" style="margin-top:10px">Practice calculations</button>':''}</div>
+  ${W?`<details open><summary>2027 exam topic weights</summary><div class="wt">${Object.entries(W).map(([x,[a,b]])=>`<div><span>${TOP[k][x]}</span><span>${a}–${b}%</span></div>`).join('')}</div><p class="note">New mixed rounds use targets within these ranges. Topic drills and review use their own question pools.</p></details>`:''}
+  <p class="note">This app offers independent multiple-choice practice for selected learning outcomes. Use the official material for full exam preparation.</p>
+  <h3 style="margin-top:16px">Official resources</h3><div class="res">${links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+  <button class="main" data-close>Done</button>`)}
+function explDlg(){openDlg(hd('Explanation modes')+`<p><b>Standard</b> uses the formulas and terms to explain why the answer is right.</p><p><b>Simple</b> gives the key idea in one plain sentence.</p><p class="note">After checking an answer, you can switch with the link at the top right of the explanation.</p><button class="main" data-close>Got it</button>`)}
+function goalDlg(){openDlg(hd('Daily goal')+`<p>How many questions do you want to answer each day?</p><div class="paths">${[10,20,30,50].map(v=>`<button data-goal="${v}" aria-pressed="${S.goal===v}"><b>${v} questions</b><span>${{10:'Casual',20:'Regular',30:'Serious',50:'Intense'}[v]}</span></button>`).join('')}</div>`)}
+function progDlg(){
+  const n=S.days[day()]||0,banks={};
+  for(const [id,s] of Object.entries(S.stats)){const k=id.split(':')[0];if(!TOP[k])continue;banks[k]=banks[k]||[0,0];banks[k][0]+=s.n;banks[k][1]+=s.c}
+  if(!banks[bk()])banks[bk()]=[0,0];
+  const st=isActive()?S.streak:0;
+  openDlg(hd('Your progress')+`<div class="hl"><b>Daily goal ${n} / ${S.goal} questions</b><div class="prog" style="margin-top:8px"><i style="width:${Math.min(100,n/S.goal*100)}%"></i></div></div>
+  <div class="hl"><span style="color:var(--mute);font-weight:700">All exams</span><br><b style="font-size:26px">${S.xp} XP</b><p style="margin:4px 0 0">${st}-day streak. Answer a question each day to keep it going. Each correct answer earns 10 XP.</p></div>
+  ${Object.entries(banks).map(([k,[a,c]])=>`<h3 style="margin-top:16px">${bkName(k)}</h3><div class="kv"><div><b>${a}</b><span>Attempts</span></div><div><b>${c}</b><span>Correct</span></div><div><b>${a?Math.round(c/a*100):0}%</b><span>Accuracy</span></div></div>`).join('')}
+  <div class="sync"><i></i><span></span></div>
+  <button class="lk" id="pswitch" style="margin:10px 0 0">使う人を切り替える</button>
+  <button class="main" data-close>Close</button>`);paintSync();jp(dbox)}
+
+// ================= Actions =================
+function go(v){view=v;document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  render();scrollTo(0,0);if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
+function choose(k){if(!sess||sess.checked||sess.done||k>=sess.ord[sess.i].length)return;sess.pick=k;render()}
+function check(){const s=sess;if(!s||s.done)return;
+  if(!s.checked){if(s.pick===null)return;const q=s.qs[s.i],y=s.ord[s.i][s.pick],ok=y===q.a;s.checked=true;
+    s.by[q.t]=s.by[q.t]||[0,0];s.by[q.t][1]++;
+    if(ok){s.right++;s.by[q.t][0]++}else s.wrong.push({q,y});
+    record(q,ok,guess);save();hdr();beep(ok);showExp=false;altExp=false;render();return}
+  s.i++;s.pick=null;s.checked=false;guess=false;showExp=false;altExp=false;
+  if(s.i>=s.qs.length){s.done=true;if(s.mode==='test'){S.lastTest={d:day(),b:s.bank,r:s.right,n:s.qs.length};save()}}
+  render();$('.card')?.scrollIntoView({block:'nearest'})}
+
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.k!=null)return choose(+d.k);
+  if(d.exam){S.exam=d.exam;S.topic='all';save();return render()}
+  if(d.lv!=null){S.lv[S.exam]=+d.lv;S.topic='all';save();return render()}
+  if(d.expl){S.expl=d.expl;altExp=false;save();return render()}
+  if(d.ap){S.ap=d.ap;save();applyAp();return render()}
+  if(d.path){S.path=d.path;S.topic='all';save();sess=null;return render()}
+  if(d.rt){rtab=d.rt;return render()}
+  if(d.n!=null){S.tlen=+d.n;save();return render()}
+  switch(t.id){
+    case 'go':return check();
+    case 'guess':guess=!guess;return render();
+    case 'sexp':showExp=true;return render();
+    case 'alt':altExp=!altExp;showExp=true;return render();
+    case 'mark':{const id=sess.qs[sess.i].id;S.marks=S.marks.includes(id)?S.marks.filter(x=>x!==id):[...S.marks,id];save();return render()}
+    case 'again':newSession(sess.mode==='test'?'test':'prac');return render();
+    case 'redo':{const ids=sess.wrong.map(w=>w.q.id);newSession('rev',ids);return go('practice')}
+    case 'tstart':newSession('test');render();return scrollTo(0,0);
+    case 'rstart':{const k=bk(),ids=S[rtab].filter(i=>byId[i]&&i.startsWith(k+':'));newSession('rev',shuf(ids).slice(0,20));return go('practice')}
+    case 'gop':return go('practice');
+    case 'guide':return guideDlg();
+    case 'einfo':return explDlg();
+    case 'egoal':return goalDlg();
+  }});
+app.addEventListener('change',e=>{
+  if(e.target.id==='topic'){S.topic=e.target.value;save();if(view==='practice')sess=null;render()}
+  if(e.target.id==='path'){S.path=e.target.value;S.topic='all';save();sess=null;render()}});
+document.addEventListener('keydown',e=>{
+  if(!dlg.hidden||e.metaKey||e.ctrlKey||e.altKey||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(view==='review'||!sess||sess.done)return;
+  if(view==='test'&&sess.mode!=='test')return;
+  const k={a:0,b:1,c:2,d:3,1:0,2:1,3:2,4:3}[e.key.toLowerCase()];
+  if(k!=null){e.preventDefault();choose(k)}else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();check()}});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+$('#snd').addEventListener('click',()=>{S.sound=!S.sound;save();hdr();if(S.sound)beep(true)});
+$('#thm').addEventListener('click',()=>{S.ap=isDark()?'light':'dark';save();applyAp();render()});
+$('#cs').addEventListener('click',progDlg);$('#cx').addEventListener('click',progDlg);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyAp);
+const themeObs=new MutationObserver(applyAp);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view&&['practice','test','review'].includes(h))go(h)});
+
+function start(d){
+  if(d&&d.sess)sess=null;if(d&&d.rtab)rtab=d.rtab;
+  const h=location.hash.slice(1);view=d&&d.view||(['practice','test','review'].includes(h)?h:'practice');
+  document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  applyAp();hdr();render();initSync();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
